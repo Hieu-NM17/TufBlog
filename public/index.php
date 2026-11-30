@@ -9,4 +9,3 @@ require_once __DIR__ . '/../app/views/layouts/header.php';
     <h1>Chào mừng đến với TufBlog</h1>
     <p>Nơi chia sẻ kiến thức, câu chuyện và ý tưởng.</p>
 </main>
-
