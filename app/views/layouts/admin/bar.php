@@ -13,9 +13,9 @@
                 </li>
                 <li>
                     <a href="#">Bài viết</a>
-                </li>
+                </li>   
                 <li>
-                    <a href="#">Người dùng</a>
+                    <a href="/profile.php">Người dùng</a>
                 </li>
             </ul>
         </div>
