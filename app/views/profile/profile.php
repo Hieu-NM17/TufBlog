@@ -1,10 +1,17 @@
 <?php
+/** @var array $user */
+/** @var array $posts */
+/** @var array $reposts */
+/** @var array $flash */
+?>
+<?php
 // app/views/profile/profile.php - Giao diện trang cá nhân
 // Được nạp bởi public/profile.php (sau khi profile_handler.php đã chạy xong)
 
 // Các biến $user, $posts, $reposts, $flash đã được profile_handler.php chuẩn bị sẵn từ database
 
 // Tổng tương tác = tổng lượt thích + bình luận của các bài viết
+
 $interactions = 0;
 foreach ($posts as $post) {
     $interactions += $post['likes'] + $post['comments'];
