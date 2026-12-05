@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 22, 2026 at 02:02 AM
+-- Generation Time: Dec 05, 2026 at 03:30 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.36
 
@@ -24,12 +24,36 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` int NOT NULL,
+  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `created_at`) VALUES
+(1, 'Công nghệ', 'cong-nghe', 'Tin tức và kiến thức công nghệ', '2026-12-05 03:29:43'),
+(2, 'Lập trình', 'lap-trinh', 'Chia sẻ kinh nghiệm lập trình web', '2026-12-05 03:29:43'),
+(3, 'Đời sống', 'doi-song', 'Góc nhìn và câu chuyện đời sống', '2026-12-05 03:29:43');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `posts`
 --
 
 CREATE TABLE `posts` (
   `id` int NOT NULL,
   `user_id` int NOT NULL,
+  `category_id` int DEFAULT NULL,
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `summary` text COLLATE utf8mb4_unicode_ci,
@@ -63,14 +87,23 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'admin', '$2y$10$YIv6J.4ljGnKr4bHOzKN2OIPy/Pi4VaG4uXW2szoU7cGAsUHHD.hm', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-11-21 17:26:25'),
-(2, 'Trung', '$2y$10$/wv9rMr1gVPV6RuIke3BO.h39snRgS2XhNaqt9gX.JEqJJqU2AQrG', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', NULL),
-(3, 'user_2rczv_571', '$2y$10$cN9z2Ln0N2haAhyhAdUvXuScif7hmXe1hC2itItVUKAfLd2IJLhka', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', NULL),
-(4, 'user_kmlsb_629', '$2y$10$0jba9TuoqYk7UzsjsRHuUupAEb8Maj2iF6TkELzmRnYu9Ra3XU.vO', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL);
+(1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-05 10:30:08'),
+(2, 'Trung', '123456', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', NULL),
+(3, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', NULL),
+(4, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL),
+(5, 'user_r55f6_954', '$2y$10$3OTrT0WGAvldcV/2o01x2ej6mbTbmYnUGpVbfq/oyrdZitoXT8LDq', 'Tester 954', 'test_k672g954@gmail.com', NULL, 'user', '2026-11-22 10:07:54', NULL),
+(6, 'user_cs6qj_289', '$2y$10$a2xfA8ZpNAONE7BAHAhRr.UIKSN6vZ2lcCWGq.yi/x.vTQ2n8LMLO', 'Tester 289', 'test_w2ogh289@gmail.com', NULL, 'user', '2026-11-23 16:00:38', NULL);
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`);
 
 --
 -- Indexes for table `posts`
@@ -78,7 +111,8 @@ INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `ava
 ALTER TABLE `posts`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`),
-  ADD KEY `fk_posts_user` (`user_id`);
+  ADD KEY `fk_posts_user` (`user_id`),
+  ADD KEY `fk_posts_category` (`category_id`);
 
 --
 -- Indexes for table `users`
@@ -93,6 +127,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
@@ -102,7 +142,7 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables
@@ -112,6 +152,7 @@ ALTER TABLE `users`
 -- Constraints for table `posts`
 --
 ALTER TABLE `posts`
+  ADD CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `fk_posts_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
