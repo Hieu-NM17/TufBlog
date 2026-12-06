@@ -55,17 +55,7 @@ $userPages = ['users', 'user-create', 'user-edit'];
                         <img src="../assets/images/default-avatar.jpg" alt="Avatar">
                         <i class="bi bi-chevron-down"></i>
                     </a>
-                    <div class="top-bar__dropdown" id="profileDropdown">
-                        <div class="top-bar__dropdown-header">
-                            Xin chào, <strong><?= htmlspecialchars($_SESSION['username'] ?? 'Admin') ?></strong>
-                        </div>
-                        <a href="../index.php">
-                            <i class="bi bi-house"></i> Về trang chủ
-                        </a>
-                        <a href="../logout.php" class="text-danger">
-                            <i class="bi bi-box-arrow-right"></i> Đăng xuất
-                        </a>
-                    </div>
+                    
                 </div>
             </div>
         </nav>

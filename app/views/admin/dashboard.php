@@ -1,13 +1,16 @@
 <?php
-$sql = [
+$sql_count = [
     "sql_posts" => "SELECT count(*) as total from posts",
     "sql_published" => "SELECT COUNT(*) AS total FROM posts WHERE status = 'published'",
     "sql_draft" => "SELECT COUNT(*) AS total FROM posts WHERE status = 'draft'",
     "sql_users" => "SELECT COUNT(*) AS total FROM users"
 ];
 
+$sql_new_posts = "SELECT * from posts order by id desc limit 5";
+$new_posts_result = mysqli_query($conn, $sql_new_posts);
+
 $stats = [];
-foreach ($sql as $key => $value) {
+foreach ($sql_count as $key => $value) {
     $result = mysqli_query($conn, $value);
     $row = $result ? mysqli_fetch_assoc($result) : null;
     $stats[$key] = $row['total'] ?? 0;
@@ -17,10 +20,62 @@ foreach ($sql as $key => $value) {
 
 ?>
 <div class="dashboard">
-    <div class="dashboard__posts">
-        <p>Số bài viết: </p>
+    <div class="dashboard__count">
+        <div class="dashboard__count-posts">
+            <p>Số bài viết: </p>
+            <?php echo $stats['sql_posts'] ?>
+        </div>
 
-        <?php echo $stats['sql_posts'] ?>
-        
+        <div class="dashboard__count-published">
+            <p>Số bài viết đã đăng:</p>
+            <?php echo $stats['sql_published'] ?>
+        </div>
+
+        <div class="dashboard__count-draft">
+            <p>Số bài viết nháp:</p>
+            <?php echo $stats['sql_draft'] ?>
+        </div>
+
+        <div class="dashboard__count-users">
+            <p>Số người dùng:</p>
+            <?php echo $stats['sql_users'] ?>
+        </div>
+    </div>
+
+    <div class="dashboard__new-posts">
+        <table>
+            <tr>
+                <th>id</th>
+                <th>user_id</th>
+                <th>category_id</th>
+                <th>title</th>
+                <th>slug</th>
+                <th>summary</th>
+                <th>content</th>
+                <th>thumbnail</th>
+                <th>status</th>
+                <th>created_at</th>
+                <th>updated_at</th>
+            </tr>
+            <?php
+            while ($new_posts = mysqli_fetch_assoc($new_posts_result)) {
+            ?>
+                <tr>
+                    <td><?php echo $new_posts['id'] ?></td>
+                    <td><?php echo $new_posts['user_id'] ?></td>
+                    <td><?php echo $new_posts['category_id'] ?></td>
+                    <td><?php echo $new_posts['title'] ?></td>
+                    <td><?php echo $new_posts['slug'] ?></td>
+                    <td><?php echo $new_posts['summary'] ?></td>
+                    <td><?php echo $new_posts['content'] ?></td>
+                    <td><?php echo $new_posts['thumbnail'] ?></td>
+                    <td><?php echo $new_posts['status'] ?></td>
+                    <td><?php echo $new_posts['created_at'] ?></td>
+                    <td><?php echo $new_posts['updated_at'] ?></td>
+                </tr>
+            <?php
+            }
+            ?>
+        </table>
     </div>
 </div>
