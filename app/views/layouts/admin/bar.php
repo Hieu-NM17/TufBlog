@@ -33,13 +33,9 @@ $userPages = ['users', 'user-create', 'user-edit'];
     <div class="main-wrapper">
         <nav class="top-bar">
             <div class="top-bar__left">
-                <div class="top-bar__minimize">
-                    <a href="#" id="sidebarToggle" title="Thu gọn / Mở rộng menu">
-                        <i class="bi bi-list" style="font-size: 25px"></i>
-                    </a>
+                <div class="top-bar__minimize" onclick="minimize()">
+                    <i class="bi bi-list" style="font-size: 25px"></i>
                 </div>
-
-                <p><?= htmlspecialchars($pageTitle ?? 'Admin Panel') ?></p>
             </div>
 
             <div class="top-bar__right">
@@ -50,12 +46,19 @@ $userPages = ['users', 'user-create', 'user-edit'];
                     </a>
                 </div>
 
-                <div class="top-bar__profile" id="profileMenu">
-                    <a href="#" id="profileToggle">
+                <div class="top-bar__profile" onclick="dropDown()">
+                    <div class="top-bar__profile-pfp">
                         <img src="../assets/images/default-avatar.jpg" alt="Avatar">
                         <i class="bi bi-chevron-down"></i>
-                    </a>
-                    
+                    </div>
+
+                    <div style="display: none;" class="top-bar__profile-dropdown">
+                        <a href="../../../index.php">Trang chủ</a>
+                        <a href="../../../logout.php">
+                            Đăng xuất
+                            <i class="bi bi-arrow-bar-right" style="color: red"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>

@@ -117,7 +117,18 @@ body {
     background-color: var(--color-surface-hover);
 }
 
-.top-bar__profile a {
+.top-bar__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.top-bar__profile:hover {
+    cursor: pointer;
+}
+
+.top-bar__profile-pfp {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -130,6 +141,26 @@ body {
     flex-shrink: 0;
     object-fit: cover;
     border-radius: 50%;
+}
+
+.top-bar__profile-dropdown {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 999;
+    flex-direction: column;
+    text-align: center;
+    width: 150px;
+    min-height: 50px;
+    background-color: rgb(236, 236, 236);
+    margin-top: 5px;
+    padding: 5px;
+    border-radius: var(--radius-sm);
+}
+
+.top-bar__profile-dropdown a {
+    margin: 3px;
 }
 
 /* --- VÙNG NỘI DUNG CHÍNH --- */
