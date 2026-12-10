@@ -41,8 +41,10 @@ foreach ($sql_count as $key => $value) {
             <?php echo $stats['sql_users'] ?>
         </div>
     </div>
+    
 
     <div class="dashboard__new-posts">
+        <p>5 bài viết mới nhất</p>
         <table>
             <tr>
                 <th>id</th>

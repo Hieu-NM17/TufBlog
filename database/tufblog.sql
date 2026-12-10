@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 05, 2026 at 03:30 AM
+-- Generation Time: Dec 10, 2026 at 03:05 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.36
 
@@ -64,6 +64,17 @@ CREATE TABLE `posts` (
   `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `posts`
+--
+
+INSERT INTO `posts` (`id`, `user_id`, `category_id`, `title`, `slug`, `summary`, `content`, `thumbnail`, `status`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 'Hướng dẫn học PHP và MySQL cơ bản cho người mới', 'huong-dan-hoc-php-va-mysql-co-ban', 'Tổng hợp lộ trình và kiến thức nền tảng để xây dựng website động với PHP thuần và cơ sở dữ liệu MySQL.', 'PHP và MySQL là bộ đôi phổ biến giúp bạn nhanh chóng xây dựng các ứng dụng web từ cơ bản đến nâng cao...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(2, 1, 2, 'Tìm hiểu về tấn công SQL Injection và cách phòng chống', 'tim-hieu-ve-tan-cong-sql-injection-va-cach-phong-chong', 'Phân tích cơ chế hoạt động của lỗ hổng SQL Injection và hướng dẫn sử dụng Prepared Statements để bảo vệ ứng dụng.', 'SQL Injection xảy ra khi dữ liệu đầu vào từ người dùng không được kiểm soát chặt chẽ trước khi đưa vào câu truy vấn...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(3, 2, 1, 'Cách thiết kế giao diện Responsive với CSS Grid và Flexbox', 'cach-thiet-ke-giao-dien-responsive-voi-css-grid-va-flexbox', 'So sánh khi nào nên dùng Flexbox, khi nào nên dùng Grid để tối ưu bố cục trang web trên mọi kích thước màn hình.', 'Flexbox phù hợp cho bố cục một chiều (hàng hoặc cột), trong khi CSS Grid mạnh mẽ hơn với bố cục hai chiều...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(4, 1, 3, 'Tổng hợp các phím tắt hữu ích trong Visual Studio Code', 'tong-hop-cac-phim-tat-huu-ich-trong-visual-studio-code', 'Tăng tốc độ viết code hàng ngày với danh sách phím tắt điều hướng, chỉnh sửa đa con trỏ và tìm kiếm nhanh.', 'Sử dụng thành thạo phím tắt trong VS Code giúp lập trình viên giảm thao tác chuột và tập trung hơn vào logic...', NULL, 'draft', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(5, 2, 2, 'Cấu hình Virtual Host trên XAMPP để chạy nhiều dự án', 'cau-hinh-virtual-host-tren-xampp-de-chay-nhieu-du-an', 'Hướng dẫn tạo tên miền ảo dạng tufblog.test trên máy tính cá nhân giúp quản lý source code gọn gàng hơn.', 'Thay vì truy cập qua localhost/ten-du-an, bạn có thể cấu hình file httpd-vhosts.conf và file hosts của hệ điều hành...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00');
+
 -- --------------------------------------------------------
 
 --
@@ -90,9 +101,7 @@ INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `ava
 (1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-05 10:30:08'),
 (2, 'Trung', '123456', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', NULL),
 (3, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', NULL),
-(4, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL),
-(5, 'user_r55f6_954', '$2y$10$3OTrT0WGAvldcV/2o01x2ej6mbTbmYnUGpVbfq/oyrdZitoXT8LDq', 'Tester 954', 'test_k672g954@gmail.com', NULL, 'user', '2026-11-22 10:07:54', NULL),
-(6, 'user_cs6qj_289', '$2y$10$a2xfA8ZpNAONE7BAHAhRr.UIKSN6vZ2lcCWGq.yi/x.vTQ2n8LMLO', 'Tester 289', 'test_w2ogh289@gmail.com', NULL, 'user', '2026-11-23 16:00:38', NULL);
+(4, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL);
 
 --
 -- Indexes for dumped tables
@@ -136,7 +145,7 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`

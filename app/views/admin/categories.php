@@ -1,4 +1,28 @@
-<div class="admin-placeholder">
-    <h2>Quản lý danh mục</h2>
-    <p>Chức năng danh sách và CRUD danh mục sẽ được triển khai ở bước tiếp theo.</p>
+<?php
+include __DIR__ . '/../../config/database.php';
+
+$sql_cats = "SELECT * from categories";
+$cats_result = mysqli_query($conn, $sql_cats);
+?>
+<div class="cats">
+    <table>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>slug</th>
+            <th>description</th>
+            <th>created_at</th>
+        </tr>
+        
+        <?php while($row = mysqli_fetch_assoc($cats_result)) { ?>
+            <tr>
+                <td><?php echo $row['id']; ?></td>
+                <td><?php echo $row['name']; ?></td>
+                <td><?php echo $row['slug']; ?></td>
+                <td><?php echo $row['description']; ?></td>
+                <td><?php echo $row['created_at']; ?></td>
+            </tr>
+            
+        <?php } ?>
+    </table>
 </div>
