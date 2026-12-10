@@ -75,6 +75,7 @@ a {
 .main-content__header {
     position: sticky;
     top: 0;
+    z-index: 10;
     padding: 16px 20px;
     background-color: white;
     border-bottom: 1px solid #e5e5e5;
@@ -108,6 +109,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Không cho avatar bị co nhỏ. */
     flex-shrink: 0;
 }
 
@@ -155,6 +157,15 @@ a {
     color: #111;
     white-space: pre-line;
     overflow-wrap: break-word;
+}
+
+@media (max-width: 1100px) {
+    .right-sidebar {
+        display: none;
+    }
+    .main-content {
+        margin: 0;
+    }
 }
 
 /* Ô đăng bài */
@@ -222,6 +233,7 @@ a {
     border: none;
     border-radius: 10px;
     font-weight: 600;
+    cursor: pointer;
 }
 
 .btn--primary {
@@ -231,4 +243,68 @@ a {
 
 .btn--primary:hover {
     background-color: #333;
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Nút thả tim / bình luận dưới bài */
+.post__actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+    margin-left: -8px;
+}
+
+.post__action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #666;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.post__action:hover {
+    background-color: #f2f2f2;
+    color: #111;
+}
+
+.post__action:active {
+    transform: scale(0.92);
+}
+
+.post__action svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.post__action span:empty {
+    display: none;
+}
+
+/* Nút tim: rê chuột thì ngả đỏ nhạt, đã thích thì đỏ và tô đặc */
+.post__like:hover {
+    background-color: #fdecf1;
+    color: #e0245e;
+}
+
+.post__action--liked,
+.post__action--liked:hover {
+    color: #e0245e;
+}
+
+.post__action--liked svg {
+    fill: currentColor;
 }
