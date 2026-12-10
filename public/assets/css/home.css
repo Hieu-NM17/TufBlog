@@ -1,7 +1,4 @@
 * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -65,6 +62,7 @@ a {
 /* MAIN  */
 
 .main-content {
+    width: 100%;
     max-width: 700px;
     margin: 0 auto;
 
@@ -307,4 +305,88 @@ a {
 
 .post__action--liked svg {
     fill: currentColor;
+}
+
+/* Khu vực bình luận dưới bài viết */
+.comments {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.comments__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.comment-item__avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+}
+
+.comment-item__bubble {
+    background-color: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.comment-item__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.comment-item__author {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.comment-item__time {
+    color: #888;
+    font-size: 12px;
+}
+
+.comment-item__text {
+    color: #111;
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+}
+
+.comment-form__input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    font-size: 14px;
+    outline: none;
+}
+
+.comment-form__input:focus {
+    border-color: #111;
+}
+
+.comment-form__btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 999px;
+    background-color: #111;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
 }
