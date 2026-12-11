@@ -161,6 +161,11 @@ body {
 
 .top-bar__profile-dropdown a {
     margin: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.top-bar__profile-dropdown a:hover {
+    background-color: #bebebe;
 }
 
 /* --- VÙNG NỘI DUNG CHÍNH --- */
