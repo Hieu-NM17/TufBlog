@@ -4,7 +4,7 @@ include __DIR__ . '/../../config/database.php';
 $sql_users = "SELECT * from users";
 $users_result = mysqli_query($conn, $sql_users);
 ?>
-<div class="users">
+<div class="table users" data-bs-theme="light">
     <table>
         <tr>
             <th>id</th>

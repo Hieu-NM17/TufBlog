@@ -43,18 +43,14 @@ foreach ($sql_count as $key => $value) {
     </div>
     
 
-    <div class="dashboard__new-posts">
+    <div class="dashboard__new-posts table" data-bs-theme="light">
         <p>5 bài viết mới nhất</p>
         <table>
             <tr>
                 <th>id</th>
                 <th>user_id</th>
                 <th>category_id</th>
-                <th>title</th>
-                <th>slug</th>
-                <th>summary</th>
                 <th>content</th>
-                <th>thumbnail</th>
                 <th>status</th>
                 <th>created_at</th>
                 <th>updated_at</th>
@@ -66,11 +62,7 @@ foreach ($sql_count as $key => $value) {
                     <td><?php echo $new_posts['id'] ?></td>
                     <td><?php echo $new_posts['user_id'] ?></td>
                     <td><?php echo $new_posts['category_id'] ?></td>
-                    <td><?php echo $new_posts['title'] ?></td>
-                    <td><?php echo $new_posts['slug'] ?></td>
-                    <td><?php echo $new_posts['summary'] ?></td>
                     <td><?php echo $new_posts['content'] ?></td>
-                    <td><?php echo $new_posts['thumbnail'] ?></td>
                     <td><?php echo $new_posts['status'] ?></td>
                     <td><?php echo $new_posts['created_at'] ?></td>
                     <td><?php echo $new_posts['updated_at'] ?></td>

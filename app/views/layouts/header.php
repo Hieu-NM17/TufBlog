@@ -11,6 +11,8 @@ $pageTitle = $pageTitle ?? 'TufBlog';
 
     <title><?= htmlspecialchars($pageTitle) ?></title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <?php if (!empty($styles) && is_array($styles)) { ?>
         <?php foreach ($styles as $style) { ?>
             <link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($style) ?>">

@@ -4,8 +4,8 @@ include __DIR__ . '/../../config/database.php';
 $sql_cats = "SELECT * from categories";
 $cats_result = mysqli_query($conn, $sql_cats);
 ?>
-<div class="cats">
-    <table>
+<div class="table cats" data-bs-theme="light">
+    <table class="">
         <tr>
             <th>id</th>
             <th>name</th>
