@@ -41,12 +41,12 @@ foreach ($sql_count as $key => $value) {
             <?php echo $stats['sql_users'] ?>
         </div>
     </div>
-    
 
-    <div class="dashboard__new-posts" data-bs-theme="light">
+
+    <div class="dashboard__new-posts">
         <p>5 bài viết mới nhất</p>
         <div class="table-responsive">
-            <table class="table">
+            <table class="table align-middle">
                 <thead>
                     <tr>
                         <th>id</th>
@@ -56,6 +56,7 @@ foreach ($sql_count as $key => $value) {
                         <th>status</th>
                         <th>created_at</th>
                         <th>updated_at</th>
+                        <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -70,6 +71,12 @@ foreach ($sql_count as $key => $value) {
                             <td><?php echo $new_posts['status'] ?></td>
                             <td><?php echo $new_posts['created_at'] ?></td>
                             <td><?php echo $new_posts['updated_at'] ?></td>
+                            <td>
+                                <div class="d-flex gap-2 justify-content-center text-nowrap">
+                                    <a class="btn btn-sm btn-outline theme-primary" href="index.php?page=update_post&id=<?php echo $new_posts['id'] ?>">Cập nhật</a>
+                                    <a class="btn btn-sm btn-outline theme-danger" href="del_post.php?id=<?php echo $new_posts['id'] ?>">Xoá</a>
+                                </div>
+                            </td>
                         </tr>
                     <?php
                     }

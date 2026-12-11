@@ -4,7 +4,7 @@ include __DIR__ . '/../../config/database.php';
 $sql_posts = "SELECT * from posts";
 $posts_result = mysqli_query($conn, $sql_posts);
 ?>
-<div class="table-responsive" data-bs-theme="light">
+<div class="table-responsive">
     <table class="table">
         <thead>
             <tr>

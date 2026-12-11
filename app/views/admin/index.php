@@ -18,6 +18,11 @@ if (isset($_GET['page'])) {
             include __DIR__ . '/users.php';
             break;
         case 'dashboard':
+            include __DIR__ . '/dashboard.php';
+            break;
+        case 'update_post':
+            include __DIR__ . '/update_post.php';
+            break;
         default:
             include __DIR__ . '/dashboard.php';
             break;

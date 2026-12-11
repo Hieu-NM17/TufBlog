@@ -4,7 +4,7 @@ $postPages = ['posts', 'post-create', 'post-edit'];
 $categoryPages = ['categories', 'category-create', 'category-edit'];
 $userPages = ['users', 'user-create', 'user-edit'];
 ?>
-<div class="admin-wrapper" id="adminWrapper">
+<div class="admin-wrapper" id="adminWrapper" data-bs-theme="light">
     <nav class="side">
         <div class="side__heading">
             <p>
