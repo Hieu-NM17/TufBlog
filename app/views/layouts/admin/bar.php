@@ -1,8 +1,14 @@
 <?php
 $currentPage = $page ?? 'dashboard';
-$postPages = ['posts', 'post-create', 'post-edit'];
-$categoryPages = ['categories', 'category-create', 'category-edit'];
-$userPages = ['users', 'user-create', 'user-edit'];
+$postPages = ['posts', 'post-create', 'post-update', 'post-delete'];
+$categoryPages = ['categories', 'category-create', 'category-update', 'category-delete'];
+$userPages = ['users', 'user-create', 'user-update', 'user-delete'];
+$createPage = 'post-create';
+if (in_array($currentPage, $categoryPages, true)) {
+    $createPage = 'category-create';
+} elseif (in_array($currentPage, $userPages, true)) {
+    $createPage = 'user-create';
+}
 ?>
 <div class="admin-wrapper" id="adminWrapper" data-bs-theme="light">
     <nav class="side">
@@ -39,12 +45,6 @@ $userPages = ['users', 'user-create', 'user-edit'];
             </div>
 
             <div class="top-bar__right">
-                <div class="top-bar__create">
-                    <a href="#">
-                        <i class="bi bi-plus-lg"></i>
-                        Tạo
-                    </a>
-                </div>
 
                 <div class="top-bar__profile" onclick="dropDown()">
                     <div class="top-bar__profile-pfp">

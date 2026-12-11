@@ -9,27 +9,51 @@ if (isset($_GET['page'])) {
 
     switch ($page) {
         case 'categories':
-            include __DIR__ . '/categories.php';
+            require_once __DIR__ . '/categories.php';
+            break;
+        case 'category-create':
+            require_once __DIR__ . '/category_create.php';
+            break;
+        case 'category-update':
+            require_once __DIR__ . '/category_update.php';
+            break;
+        case 'category-delete':
+            require_once __DIR__ . '/category_delete.php';
             break;
         case 'posts':
-            include __DIR__ . '/posts.php';
+            require_once __DIR__ . '/posts.php';
+            break;
+        case 'post-create':
+            require_once __DIR__ . '/post_create.php';
+            break;
+        case 'post-update':
+            require_once __DIR__ . '/post_update.php';
+            break;
+        case 'post-delete':
+            require_once __DIR__ . '/post_delete.php';
             break;
         case 'users':
-            include __DIR__ . '/users.php';
+            require_once __DIR__ . '/users.php';
+            break;
+        case 'user-create':
+            require_once __DIR__ . '/user_create.php';
+            break;
+        case 'user-update':
+            require_once __DIR__ . '/user_update.php';
+            break;
+        case 'user-delete':
+            require_once __DIR__ . '/user_delete.php';
             break;
         case 'dashboard':
-            include __DIR__ . '/dashboard.php';
-            break;
-        case 'update_post':
-            include __DIR__ . '/update_post.php';
+            require_once __DIR__ . '/dashboard.php';
             break;
         default:
-            include __DIR__ . '/dashboard.php';
+            require_once __DIR__ . '/dashboard.php';
             break;
     }
 }
 else {
-    include __DIR__ . '/dashboard.php';
+    require_once __DIR__ . '/dashboard.php';
 }
 ?>
 </div>

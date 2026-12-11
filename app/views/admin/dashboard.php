@@ -16,8 +16,6 @@ foreach ($sql_count as $key => $value) {
     $stats[$key] = $row['total'] ?? 0;
 }
 
-
-
 ?>
 <div class="dashboard">
     <div class="dashboard__count">
@@ -73,8 +71,8 @@ foreach ($sql_count as $key => $value) {
                             <td><?php echo $new_posts['updated_at'] ?></td>
                             <td>
                                 <div class="d-flex gap-2 justify-content-center text-nowrap">
-                                    <a class="btn btn-sm btn-outline theme-primary" href="index.php?page=update_post&id=<?php echo $new_posts['id'] ?>">Cập nhật</a>
-                                    <a class="btn btn-sm btn-outline theme-danger" href="del_post.php?id=<?php echo $new_posts['id'] ?>">Xoá</a>
+                                    <a class="btn btn-sm btn-outline theme-primary" href="index.php?page=post-update&id=<?php echo $new_posts['id'] ?>">Cập nhật</a>
+                                    <a class="btn btn-sm btn-outline theme-danger" href="index.php?page=post-delete&id=<?php echo $new_posts['id'] ?>" onclick="return confirm('Bạn có chắc muốn xoá bài viết này?');">Xoá</a>
                                 </div>
                             </td>
                         </tr>
