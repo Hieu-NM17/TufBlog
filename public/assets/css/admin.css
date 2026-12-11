@@ -117,7 +117,18 @@ body {
     background-color: var(--color-surface-hover);
 }
 
-.top-bar__profile a {
+.top-bar__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.top-bar__profile:hover {
+    cursor: pointer;
+}
+
+.top-bar__profile-pfp {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -132,8 +143,68 @@ body {
     border-radius: 50%;
 }
 
+.top-bar__profile-dropdown {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 999;
+    flex-direction: column;
+    text-align: center;
+    width: 150px;
+    min-height: 50px;
+    background-color: rgb(236, 236, 236);
+    margin-top: 5px;
+    padding: 5px;
+    border-radius: var(--radius-sm);
+}
+
+.top-bar__profile-dropdown a {
+    margin: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.top-bar__profile-dropdown a:hover {
+    background-color: #bebebe;
+}
+
 /* --- VÙNG NỘI DUNG CHÍNH --- */
 .content {
     flex: 1;
     padding: 24px;
+}
+
+
+/* Dashboard */
+.dashboard {
+    
+
+}
+
+.dashboard__count {
+    display: flex;
+    justify-content: space-between;
+}
+
+.dashboard__count p {
+    font-weight: 600;
+}
+
+.dashboard__new-posts {
+    margin-top: 30px;
+}
+
+.dashboard__new-posts p {
+    text-align: center;
+    font-weight: 600;
+}
+
+th {
+    text-align: center;
+}
+
+td {
+    max-width: 400px;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
