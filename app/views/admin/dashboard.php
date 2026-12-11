@@ -43,33 +43,39 @@ foreach ($sql_count as $key => $value) {
     </div>
     
 
-    <div class="dashboard__new-posts table" data-bs-theme="light">
+    <div class="dashboard__new-posts" data-bs-theme="light">
         <p>5 bài viết mới nhất</p>
-        <table>
-            <tr>
-                <th>id</th>
-                <th>user_id</th>
-                <th>category_id</th>
-                <th>content</th>
-                <th>status</th>
-                <th>created_at</th>
-                <th>updated_at</th>
-            </tr>
-            <?php
-            while ($new_posts = mysqli_fetch_assoc($new_posts_result)) {
-            ?>
-                <tr>
-                    <td><?php echo $new_posts['id'] ?></td>
-                    <td><?php echo $new_posts['user_id'] ?></td>
-                    <td><?php echo $new_posts['category_id'] ?></td>
-                    <td><?php echo $new_posts['content'] ?></td>
-                    <td><?php echo $new_posts['status'] ?></td>
-                    <td><?php echo $new_posts['created_at'] ?></td>
-                    <td><?php echo $new_posts['updated_at'] ?></td>
-                </tr>
-            <?php
-            }
-            ?>
-        </table>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>user_id</th>
+                        <th>category_id</th>
+                        <th>content</th>
+                        <th>status</th>
+                        <th>created_at</th>
+                        <th>updated_at</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    while ($new_posts = mysqli_fetch_assoc($new_posts_result)) {
+                    ?>
+                        <tr>
+                            <td><?php echo $new_posts['id'] ?></td>
+                            <td><?php echo $new_posts['user_id'] ?></td>
+                            <td><?php echo $new_posts['category_id'] ?></td>
+                            <td><?php echo $new_posts['content'] ?></td>
+                            <td><?php echo $new_posts['status'] ?></td>
+                            <td><?php echo $new_posts['created_at'] ?></td>
+                            <td><?php echo $new_posts['updated_at'] ?></td>
+                        </tr>
+                    <?php
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
