@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ajax'])) {
                 'ok' => true,
                 'author' => $myName,
                 'username' => $me['username'],
-                'avatar' => mb_substr($myName, 0, 1),
+                'avatar' => '/assets/images/default-avatar.jpg',
                 'time' => date('d/m H:i'),
                 'content' => $cmtRaw,
                 'count' => (int) $rowCount['total']
@@ -76,7 +76,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['content'])) {
     $contentRaw = trim($_POST['content']);
     if ($contentRaw != '' && mb_strlen($contentRaw, 'UTF-8') <= 5000) {
         $contentSafe = mysqli_real_escape_string($conn, $contentRaw);
-        $sqlInsert = "INSERT INTO posts (user_id, content, status) VALUES ($userId, '$contentSafe', 'published')";
+        $imageUrlSql = "NULL";
+
+        // Xử lý ảnh đính kèm nếu có
+        if (isset($_FILES['fileToUpLoad']) && !empty($_FILES['fileToUpLoad']['name'])) {
+            $target_dir = "upload/";
+            if (!is_dir($target_dir)) {
+                mkdir($target_dir, 0777, true);
+            }
+            $target_file = $target_dir . time() . "_" . basename($_FILES["fileToUpLoad"]["name"]);
+            $uploadOK = 1;
+            $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+
+            $check = getimagesize($_FILES["fileToUpLoad"]["tmp_name"]);
+            if ($check === false) {
+                $uploadOK = 0;
+            }
+
+            if ($_FILES["fileToUpLoad"]["size"] > 5000000) {
+                $uploadOK = 0;
+            }
+
+            if ($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg" && $imageFileType != "gif") {
+                $uploadOK = 0;
+            }
+
+            if ($uploadOK == 1 && move_uploaded_file($_FILES["fileToUpLoad"]["tmp_name"], $target_file)) {
+                $imageSafe = mysqli_real_escape_string($conn, $target_file);
+                $imageUrlSql = "'$imageSafe'";
+            }
+        }
+
+        $sqlInsert = "INSERT INTO posts (user_id, content, image, status) VALUES ($userId, '$contentSafe', $imageUrlSql, 'published')";
         mysqli_query($conn, $sqlInsert);
     }
     header('Location: index.php');
@@ -85,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['content'])) {
 
 // Lấy danh sách bài viết kèm lượt tim, trạng thái đã tim và số bình luận
 $sqlPosts = "
-    SELECT p.id, p.content, p.created_at, u.username, u.display_name,
+    SELECT p.id, p.content, p.image, p.created_at, u.username, u.display_name,
            (SELECT COUNT(*) FROM likes WHERE post_id = p.id) AS like_count,
            (SELECT COUNT(*) FROM likes WHERE post_id = p.id AND user_id = $userId) AS is_liked,
            (SELECT COUNT(*) FROM comments WHERE post_id = p.id) AS comment_count
@@ -125,8 +156,10 @@ include __DIR__ . '/../app/views/layouts/header.php';
 
         <!-- Ô đăng bài viết mới -->
         <section class="composer">
-            <div class="avatar"><?= htmlspecialchars(mb_substr($myName, 0, 1)) ?></div>
-            <form method="post" class="composer__form">
+            <div class="avatar">
+                <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($myName) ?>">
+            </div>
+            <form method="post" class="composer__form" enctype="multipart/form-data">
                 <div class="composer__name"><?= htmlspecialchars($myName) ?></div>
                 <textarea
                     class="composer__input"
@@ -137,6 +170,11 @@ include __DIR__ . '/../app/views/layouts/header.php';
                     required
                     oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';"></textarea>
                 <div class="composer__footer">
+                    <label for="postImageInput" class="composer__upload">
+                        <i class="bi bi-image"></i>
+                        <span class="composer__upload-text">Chưa chọn ảnh</span>
+                    </label>
+                    <input type="file" id="postImageInput" name="fileToUpLoad" accept="image/*" hidden>
                     <button type="submit" class="btn btn--primary">Đăng</button>
                 </div>
             </form>
@@ -150,7 +188,9 @@ include __DIR__ . '/../app/views/layouts/header.php';
             $postComments = $commentsByPost[$postId] ?? [];
             ?>
             <article class="post" id="post-<?= $postId ?>">
-                <div class="avatar"><?= htmlspecialchars(mb_substr($author, 0, 1)) ?></div>
+                <div class="avatar">
+                    <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($author) ?>">
+                </div>
                 <div class="post__body">
                     <div class="post__head">
                         <a class="post__author" href="profile.php?u=<?= urlencode($row['username']) ?>">
@@ -159,23 +199,22 @@ include __DIR__ . '/../app/views/layouts/header.php';
                         <span class="post__time"><?= date('d/m/Y H:i', strtotime($row['created_at'])) ?></span>
                     </div>
                     <p class="post__content"><?= htmlspecialchars($row['content']) ?></p>
+                    <?php if (!empty($row['image'])): ?>
+                        <img src="<?= htmlspecialchars($row['image']) ?>" alt="Ảnh bài viết" class="post__image">
+                    <?php endif; ?>
 
                     <!-- Nút Thích & Bình luận -->
                     <div class="post__actions">
                         <form method="post" style="display:inline;">
                             <input type="hidden" name="like_post_id" value="<?= $postId ?>">
                             <button type="submit" class="post__action post__like <?= $row['is_liked'] ? 'post__action--liked' : '' ?>" aria-label="Thích">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                                </svg>
+                                <i class="bi <?= $row['is_liked'] ? 'bi-heart-fill' : 'bi-heart' ?>"></i>
                                 <span><?= $row['like_count'] > 0 ? $row['like_count'] : '' ?></span>
                             </button>
                         </form>
 
                         <button type="button" class="post__action" aria-label="Bình luận" onclick="toggleComments(<?= $postId ?>)">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                            </svg>
+                            <i class="bi bi-chat"></i>
                             <span><?= $row['comment_count'] > 0 ? $row['comment_count'] : '' ?></span>
                         </button>
                     </div>
@@ -187,7 +226,9 @@ include __DIR__ . '/../app/views/layouts/header.php';
                                 <?php foreach ($postComments as $cmt): ?>
                                     <?php $cmtAuthor = $cmt['display_name'] ?: $cmt['username']; ?>
                                     <div class="comment-item">
-                                        <div class="avatar comment-item__avatar"><?= htmlspecialchars(mb_substr($cmtAuthor, 0, 1)) ?></div>
+                                        <div class="avatar comment-item__avatar">
+                                            <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($cmtAuthor) ?>">
+                                        </div>
                                         <div class="comment-item__bubble">
                                             <div class="comment-item__head">
                                                 <a class="comment-item__author" href="profile.php?u=<?= urlencode($cmt['username']) ?>">

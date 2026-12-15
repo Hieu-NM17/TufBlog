@@ -1,124 +1,100 @@
-// 1. Ẩn / hiện khung bình luận khi bấm vào nút bình luận
-function toggleComments(postId) {
-    const commentBox = document.getElementById('comments-' + postId);
+// Hiển thị trạng thái khi chọn ảnh đính kèm
+const postImageInput = document.getElementById('postImageInput');
+if (postImageInput) {
+    postImageInput.onchange = function () {
+        const label = document.querySelector('.composer__upload');
+        const text = document.querySelector('.composer__upload-text');
+        if (this.files.length > 0) {
+            text.textContent = 'Ảnh đã được đính kèm';
+            label.classList.add('composer__upload--selected');
+        } else {
+            text.textContent = 'Chưa chọn ảnh';
+            label.classList.remove('composer__upload--selected');
+        }
+    };
+}
 
-    if (commentBox.style.display === 'none') {
-        commentBox.style.display = 'block';
-        const input = commentBox.querySelector('input[name="comment_content"]');
-        input.focus();
+// Ẩn / hiện khung bình luận
+function toggleComments(postId) {
+    const box = document.getElementById('comments-' + postId);
+    if (box.style.display === 'none') {
+        box.style.display = 'block';
+        box.querySelector('input[name="comment_content"]').focus();
     } else {
-        commentBox.style.display = 'none';
+        box.style.display = 'none';
     }
 }
 
-// 2. Xử lý khi người dùng bấm Thả tim hoặc Gửi bình luận
-document.addEventListener('submit', async function (event) {
-    const form = event.target;
+// Xử lý Thả tim & Bình luận không tải lại trang
+document.addEventListener('submit', function (e) {
+    const form = e.target;
 
-    // --- TRƯỜNG HỢP A: Bấm nút Thả tim ---
-    const likeInput = form.querySelector('input[name="like_post_id"]');
-    if (likeInput !== null) {
-        event.preventDefault(); // Chặn tải lại trang
-
+    // 1. Thả tim
+    if (form.querySelector('input[name="like_post_id"]')) {
+        e.preventDefault();
         const formData = new FormData(form);
         formData.append('ajax', '1');
 
-        const response = await fetch('index.php', {
-            method: 'POST',
-            body: formData
-        });
-        const data = await response.json();
-
-        // Đổi màu trái tim và cập nhật số lượt thích
-        const likeButton = form.querySelector('.post__like');
-        const countText = likeButton.querySelector('span');
-
-        if (data.liked === true) {
-            likeButton.classList.add('post__action--liked');
-        } else {
-            likeButton.classList.remove('post__action--liked');
-        }
-
-        if (data.count > 0) {
-            countText.textContent = data.count;
-        } else {
-            countText.textContent = '';
-        }
+        fetch('index.php', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                const btn = form.querySelector('.post__like');
+                const icon = btn.querySelector('i');
+                btn.classList.toggle('post__action--liked', data.liked);
+                icon.className = data.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
+                btn.querySelector('span').textContent = data.count > 0 ? data.count : '';
+            });
     }
 
-    // --- TRƯỜNG HỢP B: Gửi bình luận mới ---
-    if (form.classList.contains('comment-form')) {
-        event.preventDefault(); // Chặn tải lại trang
-
+    // 2. Bình luận
+    if (form.querySelector('input[name="comment_post_id"]')) {
+        e.preventDefault();
         const input = form.querySelector('input[name="comment_content"]');
-        const text = input.value.trim();
-        if (text === '') {
-            return;
-        }
+        if (input.value.trim() === '') return;
 
         const formData = new FormData(form);
         formData.append('ajax', '1');
 
-        const response = await fetch('index.php', {
-            method: 'POST',
-            body: formData
-        });
-        const data = await response.json();
+        fetch('index.php', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                if (!data.ok) return;
 
-        if (data.ok === true) {
-            const postId = formData.get('comment_post_id');
-            const commentBox = document.getElementById('comments-' + postId);
+                const postId = formData.get('comment_post_id');
+                const box = document.getElementById('comments-' + postId);
+                let list = box.querySelector('.comments__list');
+                if (!list) {
+                    list = document.createElement('div');
+                    list.className = 'comments__list';
+                    box.insertBefore(list, form);
+                }
 
-            // Nếu bài viết chưa có danh sách bình luận thì tạo mới
-            let commentList = commentBox.querySelector('.comments__list');
-            if (commentList === null) {
-                commentList = document.createElement('div');
-                commentList.className = 'comments__list';
-                commentBox.insertBefore(commentList, form);
-            }
+                const item = document.createElement('div');
+                item.className = 'comment-item';
+                item.innerHTML = `
+                    <div class="avatar comment-item__avatar">
+                        <img src="${data.avatar || '/assets/images/default-avatar.jpg'}" alt="">
+                    </div>
+                    <div class="comment-item__bubble">
+                        <div class="comment-item__head">
+                            <a class="comment-item__author" href="profile.php?u=${encodeURIComponent(data.username)}"></a>
+                            <span class="comment-item__time"></span>
+                        </div>
+                        <p class="comment-item__text"></p>
+                    </div>
+                `;
+                item.querySelector('img').alt = data.author;
+                item.querySelector('.comment-item__author').textContent = data.author;
+                item.querySelector('.comment-item__time').textContent = data.time;
+                item.querySelector('.comment-item__text').textContent = data.content;
 
-            // Tạo từng thành phần của một dòng bình luận mới
-            const item = document.createElement('div');
-            item.className = 'comment-item';
+                list.appendChild(item);
+                box.style.display = 'block';
 
-            const avatar = document.createElement('div');
-            avatar.className = 'avatar comment-item__avatar';
-            avatar.textContent = data.avatar;
+                const cmtCount = document.querySelector('#post-' + postId + ' .post__action:not(.post__like) span');
+                if (cmtCount) cmtCount.textContent = data.count;
 
-            const bubble = document.createElement('div');
-            bubble.className = 'comment-item__bubble';
-
-            const head = document.createElement('div');
-            head.className = 'comment-item__head';
-
-            const authorLink = document.createElement('a');
-            authorLink.className = 'comment-item__author';
-            authorLink.href = 'profile.php?u=' + encodeURIComponent(data.username);
-            authorLink.textContent = data.author;
-
-            const timeSpan = document.createElement('span');
-            timeSpan.className = 'comment-item__time';
-            timeSpan.textContent = data.time;
-
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'comment-item__text';
-            contentDiv.textContent = data.content;
-
-            // Lắp ghép các thẻ lại với nhau và đưa vào danh sách
-            head.appendChild(authorLink);
-            head.appendChild(timeSpan);
-            bubble.appendChild(head);
-            bubble.appendChild(contentDiv);
-            item.appendChild(avatar);
-            item.appendChild(bubble);
-            commentList.appendChild(item);
-
-            // Xóa chữ trong ô nhập và cập nhật số lượng bình luận
-            input.value = '';
-            const cmtCount = document.querySelector('#post-' + postId + ' .post__action:not(.post__like) span');
-            if (cmtCount !== null) {
-                cmtCount.textContent = data.count;
-            }
-        }
+                input.value = '';
+            });
     }
 });
