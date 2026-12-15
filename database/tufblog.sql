@@ -148,3 +148,5 @@ Nếu người nộp thuế nộp đầy đủ hồ sơ đúng quy định của
 INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('3','Loài bò thật sự biết bay đấy','published', DATE_SUB(NOW(), INTERVAL 30 MINUTE));
 
 INSERT INTO `posts`( `user_id`, `content`, `status`, `created_at`) VALUES ('1','Thông báo từ quản trị viên: vui lòng giữ bình luận lịch sự và tôn trọng nhau','published', DATE_SUB(NOW(), INTERVAL 30 MINUTE));
+
+
