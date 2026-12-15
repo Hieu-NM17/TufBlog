@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 11, 2026 at 02:49 AM
+-- Generation Time: Dec 15, 2026 at 01:13 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.36
 
@@ -129,7 +129,7 @@ INSERT INTO `posts` (`id`, `user_id`, `category_id`, `content`, `status`, `creat
 (14, 1, 4, 'SQL Injection xảy ra khi dữ liệu đầu vào từ người dùng không được kiểm soát chặt chẽ trước khi đưa vào câu truy vấn...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
 (15, 2, 2, 'Flexbox phù hợp cho bố cục một chiều (hàng hoặc cột), trong khi CSS Grid mạnh mẽ hơn với bố cục hai chiều...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
 (16, 1, 1, 'Sử dụng thành thạo phím tắt trong VS Code giúp lập trình viên giảm thao tác chuột và tập trung hơn vào logic...', 'draft', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
-(17, 2, 2, 'Thay vì truy cập qua localhost/ten-du-an, bạn có thể cấu hình file httpd-vhosts.conf và file hosts của hệ điều hành...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00');
+(17, 2, 2, 'Thay vì truy cập qua localhost/ten-du-an, bạn có thể cấu hình file httpd-vhosts.conf và file hosts của hệ điều hành...', 'published', '2026-12-06 15:14:47', '2026-12-11 17:02:58');
 
 -- --------------------------------------------------------
 
@@ -146,20 +146,22 @@ CREATE TABLE `users` (
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `role` enum('user','admin') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+  `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `is_verified` tinyint(1) NOT NULL DEFAULT '0',
+  `verify_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-05 10:30:08'),
-(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', '2026-11-25 14:20:40'),
-(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-11-25 14:20:47'),
-(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-11-25 14:20:05'),
-(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', NULL),
-(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL);
+INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`, `is_verified`, `verify_token`) VALUES
+(1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-15 20:10:07', 1, NULL),
+(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', '2026-12-15 20:10:07', 1, NULL),
+(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
+(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL);
 
 --
 -- Indexes for dumped tables

@@ -2,6 +2,7 @@
 $errors = [];
 session_start();
 require_once __DIR__  . '/../app/config/database.php';
+require_once __DIR__ . '/../app/helpers/mail_helper.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -43,12 +44,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $sql = "INSERT INTO `users`(`username`, `password`, `display_name`, `email`) 
-            VALUES ('$username', '$password', '$display_name', '$email')";
-        $result = mysqli_query($conn, $sql);
-
-        if ($result) {
-            $_SESSION['success'] = 'Đăng ký thành công, vui lòng đăng nhập!';
+        $token = bin2hex(random_bytes(32));
+        try {
+            $sql = "INSERT INTO `users`(`username`, `password`, `display_name`, `email`, `is_verified`, `verify_token`) 
+                VALUES ('$username', '$password', '$display_name', '$email', '0', '$token')";
+            $result = mysqli_query($conn, $sql);
+            if ($result) {
+                sendVerificationEmail($email, $display_name, $token);
+            }
+        } catch (Exception $e) {
+            mysqli_rollback($conn);
+            $errors['mail_error'] = $e->getMessage();
+        }
+        if (empty($errors)) {
             header('Location: login.php');
             exit;
         }
