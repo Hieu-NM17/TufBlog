@@ -14,6 +14,88 @@ if (postImageInput) {
     };
 }
 
+// Mở / đóng menu dấu ba chấm (...) của bài viết
+function togglePostMenu(postId) {
+    const dropdown = document.getElementById('post-menu-' + postId);
+    const isHidden = dropdown.style.display === 'none';
+    document.querySelectorAll('.post__menu-dropdown').forEach(el => {
+        el.style.display = 'none';
+    });
+    if (isHidden) {
+        dropdown.style.display = 'block';
+    }
+}
+
+document.addEventListener('click', function (e) {
+    if (!e.target.closest('.post__menu')) {
+        document.querySelectorAll('.post__menu-dropdown').forEach(el => {
+            el.style.display = 'none';
+        });
+    }
+    if (searchTabs && !e.target.closest('.header-search')) {
+        searchTabs.classList.remove('header-search__tabs--open');
+    }
+});
+
+// Đẩy nội dung bài viết lên khung soạn thảo để sửa
+function startEditPost(postId, content) {
+    const editInput = document.getElementById('editPostId');
+    const textarea = document.getElementById('composerInput');
+    const submitBtn = document.getElementById('composerSubmitBtn');
+    const cancelBtn = document.getElementById('composerCancelBtn');
+
+    editInput.value = postId;
+    textarea.value = content;
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+    submitBtn.textContent = 'Cập nhật';
+    cancelBtn.style.display = 'inline-block';
+
+    document.querySelectorAll('.post__menu-dropdown').forEach(el => {
+        el.style.display = 'none';
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    textarea.focus();
+}
+
+const composerCancelBtn = document.getElementById('composerCancelBtn');
+if (composerCancelBtn) {
+    composerCancelBtn.onclick = function () {
+        document.getElementById('editPostId').value = '';
+        const textarea = document.getElementById('composerInput');
+        textarea.value = '';
+        textarea.style.height = 'auto';
+        document.getElementById('composerSubmitBtn').textContent = 'Đăng';
+        this.style.display = 'none';
+    };
+}
+
+// Thanh tìm kiếm trên header & tab lọc (Bài viết / Người dùng)
+const searchInput = document.getElementById('searchInput');
+const searchTabs = document.getElementById('searchTabs');
+const searchTypeInput = document.getElementById('searchTypeInput');
+const headerSearchForm = document.getElementById('headerSearchForm');
+
+if (searchInput && searchTabs) {
+    searchInput.addEventListener('focus', function () {
+        searchTabs.classList.add('header-search__tabs--open');
+    });
+
+    searchTabs.querySelectorAll('.header-search__tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            searchTypeInput.value = this.dataset.type;
+            searchTabs.querySelectorAll('.header-search__tab').forEach(t => {
+                t.classList.remove('header-search__tab--active');
+            });
+            this.classList.add('header-search__tab--active');
+            if (searchInput.value.trim() !== '') {
+                headerSearchForm.submit();
+            }
+        });
+    });
+}
+
 // Ẩn / hiện khung bình luận
 function toggleComments(postId) {
     const box = document.getElementById('comments-' + postId);
