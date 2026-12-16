@@ -50,11 +50,11 @@ foreach ($sql_count as $key => $value) {
             <table class="table align-middle">
                 <thead>
                     <tr>
-                        <th>id</th>
-                        <th>user_id</th>
-                        <th>category_id</th>
+                        <th class="text-nowrap">id</th>
+                        <th class="text-nowrap">user_id</th>
+                        <th class="text-nowrap">category_id</th>
                         <th>content</th>
-                        <th>status</th>
+                        <th class="text-nowrap">status</th>
                         <th>created_at</th>
                         <th>updated_at</th>
                         <th>Thao tác</th>
@@ -63,11 +63,11 @@ foreach ($sql_count as $key => $value) {
                 <tbody>
                     <?php while ($row = mysqli_fetch_assoc($posts_result)) { ?>
                         <tr>
-                            <td><?php echo $row['id']; ?></td>
-                            <td><?php echo $row['user_id']; ?></td>
-                            <td><?php echo $row['category_id'] ?? ''; ?></td>
+                            <td class="text-nowrap"><?php echo $row['id']; ?></td>
+                            <td class="text-nowrap"><?php echo $row['user_id']; ?></td>
+                            <td class="text-nowrap"><?php echo $row['category_id'] ?? ''; ?></td>
                             <td><?php echo htmlspecialchars((string)($row['content'] ?? '')); ?></td>
-                            <td><?php echo htmlspecialchars((string)($row['status'] ?? '')); ?></td>
+                            <td class="text-nowrap"><?php echo htmlspecialchars((string)($row['status'] ?? '')); ?></td>
                             <td><?php echo $row['created_at']; ?></td>
                             <td><?php echo $row['updated_at'] ?? ''; ?></td>
                             <td>

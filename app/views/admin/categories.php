@@ -44,7 +44,7 @@ foreach ($sql_count as $key => $value) {
             <table class="table align-middle">
                 <thead>
                     <tr>
-                        <th>id</th>
+                        <th class="text-nowrap">id</th>
                         <th>name</th>
                         <th>slug</th>
                         <th>description</th>
@@ -55,7 +55,7 @@ foreach ($sql_count as $key => $value) {
                 <tbody>
                     <?php while ($row = mysqli_fetch_assoc($cats_result)) { ?>
                         <tr>
-                            <td><?php echo $row['id']; ?></td>
+                            <td class="text-nowrap"><?php echo $row['id']; ?></td>
                             <td><?php echo htmlspecialchars((string)($row['name'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['slug'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['description'] ?? '')); ?></td>
