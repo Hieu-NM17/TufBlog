@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 11, 2026 at 02:49 AM
+-- Generation Time: Dec 16, 2026 at 09:52 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.36
 
@@ -103,7 +103,7 @@ CREATE TABLE `posts` (
   `user_id` int NOT NULL,
   `category_id` int DEFAULT NULL,
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` enum('draft','published') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
@@ -113,24 +113,24 @@ CREATE TABLE `posts` (
 -- Dumping data for table `posts`
 --
 
-INSERT INTO `posts` (`id`, `user_id`, `category_id`, `content`, `status`, `created_at`, `updated_at`) VALUES
-(1, 2, 2, 'Hello mn, mình là Trung, đây là bài viết đầu tiên của mình trong quá trình xây dựng data base cho blog của nhóm', 'published', '2026-11-12 16:25:31', '2026-11-25 14:01:11'),
-(2, 3, 8, 'Mọi người có tin được là loài bò thật sự biết bay kh, hôm qua Khoa vừa gặp xong', 'published', '2026-11-14 17:25:31', '2026-11-25 14:01:17'),
-(3, 4, 8, 'Hiếu nhóm trưởng đây, thật ra tôi là một người rất _ay', 'published', '2026-11-16 12:25:31', '2026-11-25 14:01:21'),
-(4, 2, 5, 'Đài Khí tượng thủy văn Nam Bộ cho biết:\r\n⛅️Trong ngày 23/11: thời tiết phổ biến trời mây thay đổi, ngày chủ đạo là nắng, cường độ nắng mạnh dần về trưa chiều mang lại cảm giác khá oi nóng, miền Đông có nơi xuất hiện nắng nóng nhẹ ở TP Đồng Nai, Tây Ninh và TP HCM.\r\n🌡️Nhiệt độ cao nhất dao động trong khoảng 32-35 độ, có nơi trên 35 độ.\r\n⛈Trong thời điểm chiều tối nay khả năng khu vực Nam Bộ sẽ xuất hiện những cơn mưa rào và dông ở diện vài nơi (diện mưa gần khoảng 1/3 diện tích khu vực), cục bộ có mưa vừa. Các khu vực dọc ven biển phía Đông khả năng đôi lúc có mưa trong sáng nay do các vùng mây trên biển di chuyển về phía đất liền. Mưa dông khả năng còn kèm theo lốc sét, gió giật mạnh. Quý vị cần lưu ý.\r\n📌Ngoài ra, cần lưu ý mực nước trên các sông, kênh rạch TP HCM đang lên theo kỳ triều cường rằm tháng 10 Âm lịch, cần đề phòng gây ngập khu vực trũng thấp, vùng ven sông.', 'published', '2026-11-17 17:25:31', '2026-11-25 14:01:24'),
-(5, 4, 2, 'Mình đang gặp 1 chút rắc rối với ngôn ngữ js, bạn nào rảnh chỉ mình phần này với', 'published', '2026-11-18 10:25:31', '2026-11-25 14:01:29'),
-(6, 2, 5, 'Chiều 20/11, với 475/477 đại biểu tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.\r\nĐiều hành phiên họp, Phó Chủ tịch Quốc hội Nguyễn Thị Hồng nhấn mạnh, Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân gồm 04 Điều, có hiệu lực thi hành từ ngày 01/01/2027, trừ một số quy định cụ thể nêu trong báo cáo giải trình, tiếp thu.\r\nVới 475/477 đại biểu có mặt tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.\r\nTrước khi các đại biểu Quốc hội biểu quyết, Quốc hội đã nghe Bộ trưởng Bộ Tài chính Ngô Văn Tuấn, thừa uỷ quyền của Thủ tướng Chính phủ trình bày Báo cáo về việc tiếp thu, giải trình, chỉnh lý và hoàn thiện dự thảo Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.', 'published', '2026-11-20 16:25:31', '2026-11-25 14:01:36'),
-(7, 4, 3, 'Hí ae', 'published', '2026-11-20 22:25:31', '2026-11-25 14:01:39'),
-(8, 2, 5, 'Cục Thuế đã có Công văn số 8743/CT-PC yêu cầu toàn ngành quán triệt nghiêm trách nhiệm của cơ quan thuế, công chức thuế trong thi hành công vụ. Theo đó, Cục Thuế đề nghị Thủ trưởng cơ quan thuế các cấp chỉ đạo công chức thuế trong phạm vi quản lý thực hiện đúng quy định của pháp luật trong việc tiếp nhận, xử lý hồ sơ thuế của người nộp thuế, tránh để xảy ra tình trạng chậm giải quyết cho người dân, doanh nghiệp, tổ chức gây bức xúc cho người nộp thuế, làm ảnh hưởng đến uy tín của cơ quan thuế.\r\nNếu người nộp thuế nộp đầy đủ hồ sơ đúng quy định của pháp luật mà công chức thuế tiếp nhận hồ sơ không xử lý, chậm xử lý thì phải kiên quyết xử lý trách nhiệm theo nguyên tắc lỗi của ai người đấy chịu, lỗi của công chức thuế thì công chức thuế phải chịu trách nhiệm theo nguyên tắc bình đẳng trước pháp luật. nội dung công văn nhấn mạnh.', 'published', '2026-11-21 15:36:31', '2026-11-25 14:01:44'),
-(9, 3, 8, 'Loài bò thật sự biết bay đấy', 'published', '2026-11-22 16:55:31', '2026-11-25 14:01:47'),
-(10, 1, 7, 'Thông báo từ quản trị viên: vui lòng giữ bình luận lịch sự và tôn trọng nhau', 'published', '2026-11-24 16:55:31', '2026-11-25 14:01:53'),
-(11, 1, 6, 'Test chứng năng đăng bài từ admin\r\n\r\nTest xuống dòng, dãn ô\r\n\r\nTest icon  ⛅️⛅️⛅️⛅️⛅️⛅️⛅️\r\n\r\nTest nội dung bài đăng:  THƯ CẢM ƠN CỦA HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT NHÂN DỊP KỶ NIỆM 60 NĂM THÀNH LẬP TRƯỜNG VÀ ĐÓN NHẬN HUÂN CHƯƠNG LAO ĐỘNG HẠNG BA', 'published', '2026-11-23 18:22:47', NULL),
-(12, 1, 3, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaâ', 'published', '2026-11-25 13:21:19', NULL),
-(13, 1, 2, 'PHP và MySQL là bộ đôi phổ biến giúp bạn nhanh chóng xây dựng các ứng dụng web từ cơ bản đến nâng cao...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
-(14, 1, 4, 'SQL Injection xảy ra khi dữ liệu đầu vào từ người dùng không được kiểm soát chặt chẽ trước khi đưa vào câu truy vấn...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
-(15, 2, 2, 'Flexbox phù hợp cho bố cục một chiều (hàng hoặc cột), trong khi CSS Grid mạnh mẽ hơn với bố cục hai chiều...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
-(16, 1, 1, 'Sử dụng thành thạo phím tắt trong VS Code giúp lập trình viên giảm thao tác chuột và tập trung hơn vào logic...', 'draft', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
-(17, 2, 2, 'Thay vì truy cập qua localhost/ten-du-an, bạn có thể cấu hình file httpd-vhosts.conf và file hosts của hệ điều hành...', 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00');
+INSERT INTO `posts` (`id`, `user_id`, `category_id`, `content`, `image`, `status`, `created_at`, `updated_at`) VALUES
+(1, 2, 2, 'Hello mn, mình là Trung, đây là bài viết đầu tiên của mình trong quá trình xây dựng data base cho blog của nhóm', NULL, 'published', '2026-11-12 16:25:31', '2026-11-25 14:01:11'),
+(2, 3, 8, 'Mọi người có tin được là loài bò thật sự biết bay kh, hôm qua Khoa vừa gặp xong', NULL, 'published', '2026-11-14 17:25:31', '2026-11-25 14:01:17'),
+(3, 4, 8, 'Hiếu nhóm trưởng đây, thật ra tôi là một người rất _ay', NULL, 'published', '2026-11-16 12:25:31', '2026-11-25 14:01:21'),
+(4, 2, 5, 'Đài Khí tượng thủy văn Nam Bộ cho biết:\r\n⛅️Trong ngày 23/11: thời tiết phổ biến trời mây thay đổi, ngày chủ đạo là nắng, cường độ nắng mạnh dần về trưa chiều mang lại cảm giác khá oi nóng, miền Đông có nơi xuất hiện nắng nóng nhẹ ở TP Đồng Nai, Tây Ninh và TP HCM.\r\n🌡️Nhiệt độ cao nhất dao động trong khoảng 32-35 độ, có nơi trên 35 độ.\r\n⛈Trong thời điểm chiều tối nay khả năng khu vực Nam Bộ sẽ xuất hiện những cơn mưa rào và dông ở diện vài nơi (diện mưa gần khoảng 1/3 diện tích khu vực), cục bộ có mưa vừa. Các khu vực dọc ven biển phía Đông khả năng đôi lúc có mưa trong sáng nay do các vùng mây trên biển di chuyển về phía đất liền. Mưa dông khả năng còn kèm theo lốc sét, gió giật mạnh. Quý vị cần lưu ý.\r\n📌Ngoài ra, cần lưu ý mực nước trên các sông, kênh rạch TP HCM đang lên theo kỳ triều cường rằm tháng 10 Âm lịch, cần đề phòng gây ngập khu vực trũng thấp, vùng ven sông.', NULL, 'published', '2026-11-17 17:25:31', '2026-11-25 14:01:24'),
+(5, 4, 2, 'Mình đang gặp 1 chút rắc rối với ngôn ngữ js, bạn nào rảnh chỉ mình phần này với', NULL, 'published', '2026-11-18 10:25:31', '2026-11-25 14:01:29'),
+(6, 2, 5, 'Chiều 20/11, với 475/477 đại biểu tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.\r\nĐiều hành phiên họp, Phó Chủ tịch Quốc hội Nguyễn Thị Hồng nhấn mạnh, Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân gồm 04 Điều, có hiệu lực thi hành từ ngày 01/01/2027, trừ một số quy định cụ thể nêu trong báo cáo giải trình, tiếp thu.\r\nVới 475/477 đại biểu có mặt tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.\r\nTrước khi các đại biểu Quốc hội biểu quyết, Quốc hội đã nghe Bộ trưởng Bộ Tài chính Ngô Văn Tuấn, thừa uỷ quyền của Thủ tướng Chính phủ trình bày Báo cáo về việc tiếp thu, giải trình, chỉnh lý và hoàn thiện dự thảo Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.', NULL, 'published', '2026-11-20 16:25:31', '2026-11-25 14:01:36'),
+(7, 4, 3, 'Hí ae', NULL, 'published', '2026-11-20 22:25:31', '2026-11-25 14:01:39'),
+(8, 2, 5, 'Cục Thuế đã có Công văn số 8743/CT-PC yêu cầu toàn ngành quán triệt nghiêm trách nhiệm của cơ quan thuế, công chức thuế trong thi hành công vụ. Theo đó, Cục Thuế đề nghị Thủ trưởng cơ quan thuế các cấp chỉ đạo công chức thuế trong phạm vi quản lý thực hiện đúng quy định của pháp luật trong việc tiếp nhận, xử lý hồ sơ thuế của người nộp thuế, tránh để xảy ra tình trạng chậm giải quyết cho người dân, doanh nghiệp, tổ chức gây bức xúc cho người nộp thuế, làm ảnh hưởng đến uy tín của cơ quan thuế.\r\nNếu người nộp thuế nộp đầy đủ hồ sơ đúng quy định của pháp luật mà công chức thuế tiếp nhận hồ sơ không xử lý, chậm xử lý thì phải kiên quyết xử lý trách nhiệm theo nguyên tắc lỗi của ai người đấy chịu, lỗi của công chức thuế thì công chức thuế phải chịu trách nhiệm theo nguyên tắc bình đẳng trước pháp luật. nội dung công văn nhấn mạnh.', NULL, 'published', '2026-11-21 15:36:31', '2026-11-25 14:01:44'),
+(9, 3, 8, 'Loài bò thật sự biết bay đấy', NULL, 'published', '2026-11-22 16:55:31', '2026-11-25 14:01:47'),
+(10, 1, 7, 'Thông báo từ quản trị viên: vui lòng giữ bình luận lịch sự và tôn trọng nhau', NULL, 'published', '2026-11-24 16:55:31', '2026-11-25 14:01:53'),
+(11, 1, 6, 'Test chứng năng đăng bài từ admin\r\n\r\nTest xuống dòng, dãn ô\r\n\r\nTest icon  ⛅️⛅️⛅️⛅️⛅️⛅️⛅️\r\n\r\nTest nội dung bài đăng:  THƯ CẢM ƠN CỦA HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT NHÂN DỊP KỶ NIỆM 60 NĂM THÀNH LẬP TRƯỜNG VÀ ĐÓN NHẬN HUÂN CHƯƠNG LAO ĐỘNG HẠNG BA', NULL, 'published', '2026-11-23 18:22:47', NULL),
+(12, 1, 3, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaâ', NULL, 'published', '2026-11-25 13:21:19', NULL),
+(13, 1, 2, 'PHP và MySQL là bộ đôi phổ biến giúp bạn nhanh chóng xây dựng các ứng dụng web từ cơ bản đến nâng cao...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(14, 1, 4, 'SQL Injection xảy ra khi dữ liệu đầu vào từ người dùng không được kiểm soát chặt chẽ trước khi đưa vào câu truy vấn...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(15, 2, 2, 'Flexbox phù hợp cho bố cục một chiều (hàng hoặc cột), trong khi CSS Grid mạnh mẽ hơn với bố cục hai chiều...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(16, 1, 1, 'Sử dụng thành thạo phím tắt trong VS Code giúp lập trình viên giảm thao tác chuột và tập trung hơn vào logic...', NULL, 'draft', '2026-12-06 15:14:47', '2026-12-10 22:01:00'),
+(17, 2, 2, 'Thay vì truy cập qua localhost/ten-du-an, bạn có thể cấu hình file httpd-vhosts.conf và file hosts của hệ điều hành...', NULL, 'published', '2026-12-06 15:14:47', '2026-12-11 17:02:58');
 
 -- --------------------------------------------------------
 
@@ -147,20 +147,22 @@ CREATE TABLE `users` (
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `role` enum('user','admin') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+  `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `is_verified` tinyint(1) NOT NULL DEFAULT '0',
+  `verify_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-05 10:30:08'),
-(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', '2026-11-25 14:20:40'),
-(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-11-25 14:20:47'),
-(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-11-25 14:20:05'),
-(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', NULL),
-(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', NULL);
+INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`, `is_verified`, `verify_token`) VALUES
+(1, 'admin', 'ad', 'Administrator', 'admin@tufblog.com', NULL, 'admin', '2026-11-18 20:24:29', '2026-12-15 20:10:07', 1, NULL),
+(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', '2026-12-15 20:10:07', 1, NULL),
+(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
+(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL);
 
 --
 -- Indexes for dumped tables
@@ -262,35 +264,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
-
--- bài viết
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('2','Hello mn, mình là Trung, đây là bài viết đầu tiên của mình trong quá trình xây dựng data base cho blog của nhóm','published', DATE_SUB(NOW(), INTERVAL 7 DAY));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('3','Mọi người có tin được là loài bò thật sự biết bay kh, hôm qua Khoa vừa gặp xong','published', DATE_SUB(NOW(), INTERVAL 7 DAY));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('4','Hiếu nhóm trưởng đây, thật ra tôi là một người rất _ay','published', DATE_SUB(NOW(), INTERVAL 2 DAY));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('2','Đài Khí tượng thủy văn Nam Bộ cho biết:
-⛅️Trong ngày 23/11: thời tiết phổ biến trời mây thay đổi, ngày chủ đạo là nắng, cường độ nắng mạnh dần về trưa chiều mang lại cảm giác khá oi nóng, miền Đông có nơi xuất hiện nắng nóng nhẹ ở TP Đồng Nai, Tây Ninh và TP HCM.
-🌡️Nhiệt độ cao nhất dao động trong khoảng 32-35 độ, có nơi trên 35 độ.
-⛈Trong thời điểm chiều tối nay khả năng khu vực Nam Bộ sẽ xuất hiện những cơn mưa rào và dông ở diện vài nơi (diện mưa gần khoảng 1/3 diện tích khu vực), cục bộ có mưa vừa. Các khu vực dọc ven biển phía Đông khả năng đôi lúc có mưa trong sáng nay do các vùng mây trên biển di chuyển về phía đất liền. Mưa dông khả năng còn kèm theo lốc sét, gió giật mạnh. Quý vị cần lưu ý.
-📌Ngoài ra, cần lưu ý mực nước trên các sông, kênh rạch TP HCM đang lên theo kỳ triều cường rằm tháng 10 Âm lịch, cần đề phòng gây ngập khu vực trũng thấp, vùng ven sông.','published', DATE_SUB(NOW(), INTERVAL 1 DAY));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('4','Mình đang gặp 1 chút rắc rối với ngôn ngữ js, bạn nào rảnh chỉ mình phần này với','published', DATE_SUB(NOW(), INTERVAL 1 DAY));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('2','Chiều 20/11, với 475/477 đại biểu tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.
-Điều hành phiên họp, Phó Chủ tịch Quốc hội Nguyễn Thị Hồng nhấn mạnh, Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân gồm 04 Điều, có hiệu lực thi hành từ ngày 01/01/2027, trừ một số quy định cụ thể nêu trong báo cáo giải trình, tiếp thu.
-Với 475/477 đại biểu có mặt tham gia biểu quyết tán thành, Quốc hội chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.
-Trước khi các đại biểu Quốc hội biểu quyết, Quốc hội đã nghe Bộ trưởng Bộ Tài chính Ngô Văn Tuấn, thừa uỷ quyền của Thủ tướng Chính phủ trình bày Báo cáo về việc tiếp thu, giải trình, chỉnh lý và hoàn thiện dự thảo Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế thu nhập cá nhân.','published', DATE_SUB(NOW(), INTERVAL 1 HOUR));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('4','Hí ae','published', DATE_SUB(NOW(), INTERVAL 2 HOUR));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('2','Cục Thuế đã có Công văn số 8743/CT-PC yêu cầu toàn ngành quán triệt nghiêm trách nhiệm của cơ quan thuế, công chức thuế trong thi hành công vụ. Theo đó, Cục Thuế đề nghị Thủ trưởng cơ quan thuế các cấp chỉ đạo công chức thuế trong phạm vi quản lý thực hiện đúng quy định của pháp luật trong việc tiếp nhận, xử lý hồ sơ thuế của người nộp thuế, tránh để xảy ra tình trạng chậm giải quyết cho người dân, doanh nghiệp, tổ chức gây bức xúc cho người nộp thuế, làm ảnh hưởng đến uy tín của cơ quan thuế.
-Nếu người nộp thuế nộp đầy đủ hồ sơ đúng quy định của pháp luật mà công chức thuế tiếp nhận hồ sơ không xử lý, chậm xử lý thì phải kiên quyết xử lý trách nhiệm theo nguyên tắc lỗi của ai người đấy chịu, lỗi của công chức thuế thì công chức thuế phải chịu trách nhiệm theo nguyên tắc bình đẳng trước pháp luật. nội dung công văn nhấn mạnh.','published', DATE_SUB(NOW(), INTERVAL 2 HOUR));
-
-INSERT INTO `posts`(`user_id`, `content`, `status`, `created_at`) VALUES ('3','Loài bò thật sự biết bay đấy','published', DATE_SUB(NOW(), INTERVAL 30 MINUTE));
-
-INSERT INTO `posts`( `user_id`, `content`, `status`, `created_at`) VALUES ('1','Thông báo từ quản trị viên: vui lòng giữ bình luận lịch sự và tôn trọng nhau','published', DATE_SUB(NOW(), INTERVAL 30 MINUTE));
-
-
