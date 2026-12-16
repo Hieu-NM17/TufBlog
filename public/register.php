@@ -45,23 +45,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         $token = bin2hex(random_bytes(32));
-        try {
-            $sql = "INSERT INTO `users`(`username`, `password`, `display_name`, `email`, `is_verified`, `verify_token`) 
+
+        mysqli_begin_transaction($conn);
+        $sql = "INSERT INTO `users`(`username`, `password`, `display_name`, `email`, `is_verified`, `verify_token`) 
                 VALUES ('$username', '$password', '$display_name', '$email', '0', '$token')";
-            $result = mysqli_query($conn, $sql);
-            if ($result) {
-                sendVerificationEmail($email, $display_name, $token);
+        $result = mysqli_query($conn, $sql);
+        if ($result) {
+            if (sendVerificationEmail($email, $display_name, $token)) {
+                mysqli_commit($conn);
+            } else {
+                mysqli_rollback($conn);
+                $errors['mail_error'] = 'Không thể gửi mail';
             }
-        } catch (Exception $e) {
-            mysqli_rollback($conn);
-            $errors['mail_error'] = $e->getMessage();
         }
-        if (empty($errors)) {
-            header('Location: login.php');
-            exit;
+        else {
+            $errors['signup_error'] = 'Không thể đăng ký!';
         }
     }
+
+    if (empty($errors)) {
+        $_SESSION['success'] = 'Vui lòng xác nhận mail';
+        header('Location: login.php');
+        exit;
+    }
 }
+
 
 
 require_once __DIR__ . '/../app/views/auth/register.php';
