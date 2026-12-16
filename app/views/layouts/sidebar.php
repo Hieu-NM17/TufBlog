@@ -11,9 +11,6 @@
             <a href="profile.php" class="sidebar__link <?= $activePage === 'profile' ? 'sidebar__link--active' : '' ?>">Trang cá nhân</a>
         </li>
         <li class="sidebar__item">
-            <a href="search.php" class="sidebar__link <?= $activePage === 'search' ? 'sidebar__link--active' : '' ?>">Tìm kiếm</a>
-        </li>
-        <li class="sidebar__item">
             <a href="settings.php" class="sidebar__link <?= $activePage === 'settings' ? 'sidebar__link--active' : '' ?>">Cài đặt</a>
         </li>
     </ul>
