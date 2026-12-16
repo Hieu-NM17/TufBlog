@@ -1,0 +1,167 @@
+<?php
+$userId = $userId ?? 0;
+$myName = $myName ?? '';
+$searchQuery = $searchQuery ?? '';
+$searchType = $searchType ?? 'posts';
+$searchResultsUsers = $searchResultsUsers ?? null;
+$result = $result ?? null;
+$commentsByPost = $commentsByPost ?? [];
+?>
+<!-- Ô đăng / sửa bài viết -->
+<section class="composer">
+    <div class="avatar">
+        <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($myName) ?>">
+    </div>
+    <form method="post" class="composer__form" id="composerForm" enctype="multipart/form-data">
+        <input type="hidden" name="edit_post_id" id="editPostId" value="">
+        <div class="composer__name">
+            <?= htmlspecialchars($myName) ?>
+        </div>
+        <textarea
+            class="composer__input"
+            id="composerInput"
+            name="content"
+            rows="2"
+            maxlength="5000"
+            placeholder="Có gì mới?"
+            required
+            oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';"></textarea>
+        <div class="composer__footer">
+            <label for="postImageInput" class="composer__upload">
+                <i class="bi bi-image"></i>
+                <span class="composer__upload-text">Chưa chọn ảnh</span>
+            </label>
+            <input type="file" id="postImageInput" name="fileToUpLoad" accept="image/*" hidden>
+            <div class="composer__actions">
+                <button type="button" class="btn btn--cancel" id="composerCancelBtn" style="display:none;">Hủy</button>
+                <button type="submit" class="btn btn--primary" id="composerSubmitBtn">Đăng</button>
+            </div>
+        </div>
+    </form>
+</section>
+
+<?php if ($searchQuery !== '' && $searchType === 'users'): ?>
+    <!-- Kết quả tìm kiếm người dùng -->
+    <?php if ($searchResultsUsers && mysqli_num_rows($searchResultsUsers) > 0): ?>
+        <?php while ($u = mysqli_fetch_assoc($searchResultsUsers)): ?>
+            <?php $uName = $u['display_name'] ?: $u['username']; ?>
+            <article class="post user-result">
+                <div class="avatar"><img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($uName) ?>"></div>
+                <div class="post__body">
+                    <div class="post__head">
+                        <a class="post__author" href="profile.php?u=<?= urlencode($u['username']) ?>">
+                            <?= htmlspecialchars($uName) ?>
+                        </a>
+                    </div>
+                    <p class="user-result__username">@<?= htmlspecialchars($u['username']) ?></p>
+                </div>
+            </article>
+        <?php endwhile; ?>
+    <?php else: ?>
+        <p class="empty-state">Không tìm thấy người dùng nào phù hợp với "<?= htmlspecialchars($searchQuery) ?>".</p>
+    <?php endif; ?>
+
+<?php else: ?>
+    <!-- Danh sách bài viết -->
+    <?php if ($result && mysqli_num_rows($result) > 0): ?>
+        <?php while ($row = mysqli_fetch_assoc($result)): ?>
+            <?php
+            $postId = $row['id'];
+            $author = $row['display_name'] ?: $row['username'];
+            $postComments = $commentsByPost[$postId] ?? [];
+            $isOwner = ((int) $row['user_id'] === $userId);
+            ?>
+            <article class="post" id="post-<?= $postId ?>">
+                <div class="avatar">
+                    <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($author) ?>">
+                </div>
+                <div class="post__body">
+                    <div class="post__head">
+                        <div class="post__head-info">
+                            <a class="post__author" href="profile.php?u=<?= urlencode($row['username']) ?>">
+                                <?= htmlspecialchars($author) ?>
+                            </a>
+                            <span class="post__time">
+                                <?= date('d/m/Y H:i', strtotime($row['created_at'])) ?>
+                            </span>
+                        </div>
+
+                        <?php if ($isOwner): ?>
+                            <div class="post__menu">
+                                <button type="button" class="post__menu-btn" aria-label="Tùy chọn bài viết" onclick="togglePostMenu(<?= $postId ?>)">
+                                    <i class="bi bi-three-dots"></i>
+                                </button>
+                                <div class="post__menu-dropdown" id="post-menu-<?= $postId ?>" style="display:none;">
+                                    <button
+                                        type="button"
+                                        class="post__menu-item"
+                                        onclick="startEditPost(<?= $postId ?>, <?= htmlspecialchars(json_encode($row['content']), ENT_QUOTES, 'UTF-8') ?>)">
+                                        <i class="bi bi-pencil"></i> Sửa bài
+                                    </button>
+                                    <form method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa bài viết này?');">
+                                        <input type="hidden" name="delete_post_id" value="<?= $postId ?>">
+                                        <button type="submit" class="post__menu-item post__menu-item--danger">
+                                            <i class="bi bi-trash"></i> Xóa bài
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <p class="post__content"><?= htmlspecialchars($row['content']) ?></p>
+                    <?php if (!empty($row['image'])): ?>
+                        <img src="<?= htmlspecialchars($row['image']) ?>" alt="Ảnh bài viết" class="post__image">
+                    <?php endif; ?>
+
+                    <!-- Nút Thích & Bình luận -->
+                    <div class="post__actions">
+                        <form method="post" style="display:inline;">
+                            <input type="hidden" name="like_post_id" value="<?= $postId ?>">
+                            <button type="submit" class="post__action post__like <?= $row['is_liked'] ? 'post__action--liked' : '' ?>" aria-label="Thích">
+                                <i class="bi <?= $row['is_liked'] ? 'bi-heart-fill' : 'bi-heart' ?>"></i>
+                                <span><?= $row['like_count'] > 0 ? $row['like_count'] : '' ?></span>
+                            </button>
+                        </form>
+
+                        <button type="button" class="post__action" aria-label="Bình luận" onclick="toggleComments(<?= $postId ?>)">
+                            <i class="bi bi-chat"></i>
+                            <span><?= $row['comment_count'] > 0 ? $row['comment_count'] : '' ?></span>
+                        </button>
+                    </div>
+
+                    <!-- Khung bình luận -->
+                    <div class="comments" id="comments-<?= $postId ?>" style="<?= empty($postComments) ? 'display:none;' : '' ?>">
+                        <?php if (!empty($postComments)): ?>
+                            <div class="comments__list">
+                                <?php foreach ($postComments as $cmt): ?>
+                                    <?php $cmtAuthor = $cmt['display_name'] ?: $cmt['username']; ?>
+                                    <div class="comment-item">
+                                        <div class="avatar comment-item__avatar"><img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
+                                        <div class="comment-item__bubble">
+                                            <div class="comment-item__head">
+                                                <a class="comment-item__author" href="profile.php?u=<?= urlencode($cmt['username']) ?>">
+                                                    <?= htmlspecialchars($cmtAuthor) ?>
+                                                </a>
+                                                <span class="comment-item__time"><?= date('d/m H:i', strtotime($cmt['created_at'])) ?></span>
+                                            </div>
+                                            <p class="comment-item__text"><?= htmlspecialchars($cmt['content']) ?></p>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <form method="post" class="comment-form">
+                            <input type="hidden" name="comment_post_id" value="<?= $postId ?>">
+                            <input type="text" class="comment-form__input" name="comment_content" placeholder="Viết bình luận..." maxlength="1000" required>
+                            <button type="submit" class="comment-form__btn">Gửi</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        <?php endwhile; ?>
+    <?php else: ?>
+        <p class="empty-state">Không có bài viết nào<?= $searchQuery !== '' ? ' phù hợp với "' . htmlspecialchars($searchQuery) . '"' : '' ?>.</p>
+    <?php endif; ?>
+<?php endif; ?>
