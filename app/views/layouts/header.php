@@ -2,7 +2,7 @@
 $pageTitle = $pageTitle ?? 'TufBlog';
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
