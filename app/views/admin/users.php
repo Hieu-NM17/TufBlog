@@ -44,13 +44,13 @@ foreach ($sql_count as $key => $value) {
             <table class="table align-middle">
                 <thead>
                     <tr>
-                        <th>id</th>
+                        <th class="text-nowrap">id</th>
                         <th>username</th>
                         <th>password</th>
                         <th>display_name</th>
                         <th>email</th>
                         <th>avatar</th>
-                        <th>role</th>
+                        <th class="text-nowrap">role</th>
                         <th>created_at</th>
                         <th>updated_at</th>
                         <th>Thao tác</th>
@@ -59,13 +59,13 @@ foreach ($sql_count as $key => $value) {
                 <tbody>
                     <?php while ($row = mysqli_fetch_assoc($users_result)) { ?>
                         <tr>
-                            <td><?php echo $row['id']; ?></td>
+                            <td class="text-nowrap"><?php echo $row['id']; ?></td>
                             <td><?php echo htmlspecialchars((string)($row['username'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['password'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['display_name'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['email'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['avatar'] ?? '')); ?></td>
-                            <td><?php echo htmlspecialchars((string)($row['role'] ?? '')); ?></td>
+                            <td class="text-nowrap"><?php echo htmlspecialchars((string)($row['role'] ?? '')); ?></td>
                             <td><?php echo $row['created_at']; ?></td>
                             <td><?php echo $row['updated_at'] ?? ''; ?></td>
                             <td>

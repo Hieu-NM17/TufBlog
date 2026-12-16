@@ -47,11 +47,11 @@ foreach ($sql_count as $key => $value) {
             <table class="table align-middle">
                 <thead>
                     <tr>
-                        <th>id</th>
-                        <th>user_id</th>
-                        <th>category_id</th>
+                        <th class="text-nowrap">id</th>
+                        <th class="text-nowrap">user_id</th>
+                        <th class="text-nowrap">category_id</th>
                         <th>content</th>
-                        <th>status</th>
+                        <th class="text-nowrap">status</th>
                         <th>created_at</th>
                         <th>updated_at</th>
                         <th>Thao tác</th>
@@ -62,11 +62,11 @@ foreach ($sql_count as $key => $value) {
                     while ($new_posts = mysqli_fetch_assoc($new_posts_result)) {
                     ?>
                         <tr>
-                            <td><?php echo $new_posts['id'] ?></td>
-                            <td><?php echo $new_posts['user_id'] ?></td>
-                            <td><?php echo $new_posts['category_id'] ?></td>
+                            <td class="text-nowrap"><?php echo $new_posts['id'] ?></td>
+                            <td class="text-nowrap"><?php echo $new_posts['user_id'] ?></td>
+                            <td class="text-nowrap"><?php echo $new_posts['category_id'] ?></td>
                             <td><?php echo $new_posts['content'] ?></td>
-                            <td><?php echo $new_posts['status'] ?></td>
+                            <td class="text-nowrap"><?php echo $new_posts['status'] ?></td>
                             <td><?php echo $new_posts['created_at'] ?></td>
                             <td><?php echo $new_posts['updated_at'] ?></td>
                             <td>

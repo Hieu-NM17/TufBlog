@@ -100,7 +100,7 @@ h1 {
 }
 
 .auth__button:hover {
-    background-color: var(--color-surface-hover);
+    background-color: rgb(75, 75, 75);
 }
 
 .auth__return {

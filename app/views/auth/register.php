@@ -15,6 +15,15 @@ require_once __DIR__ . '/../layouts/header.php';
         if (!empty($errors['user_exist'])) {
             echo '<p class="auth__error">' . htmlspecialchars($errors['user_exist']) . '</p>';
         }
+
+        if (!empty($errors['mail_error'])) {
+            echo '<p class="auth__error">' . htmlspecialchars($errors['mail_error']) . '</p>';
+        }
+
+        if (!empty($errors['signup_error'])) {
+            echo '<p class="auth__error">' . htmlspecialchars($errors['signup_error']) . '</p>';
+        }
+        
         ?>
 
         <div class="auth__info">
