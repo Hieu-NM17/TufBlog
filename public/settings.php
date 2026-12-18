@@ -226,22 +226,7 @@ include __DIR__ . '/../app/views/layouts/header.php';
                 </form>
             </section>
 
-            <!-- 4. Giao diện Sáng / Tối -->
-            <section class="settings-card">
-                <h2 class="settings-card__title">Giao diện</h2>
-                <div class="settings-theme-options">
-                    <button type="button" class="settings-theme-btn" data-theme-value="light" onclick="setTheme('light')">
-                        <i class="bi bi-sun"></i>
-                        <span>Giao diện Sáng</span>
-                    </button>
-                    <button type="button" class="settings-theme-btn" data-theme-value="dark" onclick="setTheme('dark')">
-                        <i class="bi bi-moon-stars"></i>
-                        <span>Giao diện Tối</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 5. Đăng xuất -->
+            <!-- 4. Đăng xuất -->
             <section class="settings-card settings-card--logout">
                 <div>
                     <h2 class="settings-card__title" style="margin-bottom: 4px;">Đăng xuất</h2>
@@ -266,23 +251,6 @@ include __DIR__ . '/../app/views/layouts/header.php';
                 }
             });
         }
-
-        // Chuyển đổi giao diện Sáng / Tối và lưu vào localStorage
-        function setTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.setAttribute('data-bs-theme', theme);
-            localStorage.setItem('tufblog_theme', theme);
-            updateThemeButtons(theme);
-        }
-
-        function updateThemeButtons(activeTheme) {
-            document.querySelectorAll('.settings-theme-btn').forEach(btn => {
-                btn.classList.toggle('settings-theme-btn--active', btn.dataset.themeValue === activeTheme);
-            });
-        }
-
-        // Đánh dấu nút giao diện đang chọn khi vừa mở trang
-        updateThemeButtons(localStorage.getItem('tufblog_theme') || 'light');
     </script>
 </body>
 

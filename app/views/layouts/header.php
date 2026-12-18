@@ -11,15 +11,6 @@ $pageTitle = $pageTitle ?? 'TufBlog';
 
     <title><?= htmlspecialchars($pageTitle) ?></title>
 
-    <script>
-        // Đọc giao diện sáng/tối đã lưu trong trình duyệt để áp dụng ngay, tránh bị chớp màn hình
-        (function () {
-            var savedTheme = localStorage.getItem('tufblog_theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            document.documentElement.setAttribute('data-bs-theme', savedTheme);
-        })();
-    </script>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <?php if (!empty($styles) && is_array($styles)) { ?>
