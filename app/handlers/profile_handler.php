@@ -1,241 +1,156 @@
 <?php
-// app/handlers/profile_handler.php - Xử lý nghiệp vụ trang cá nhân (không in giao diện)
-// Được nạp bởi public/profile.php
-
+// app/handlers/profile_handler.php - Xử lý dữ liệu cho trang cá nhân
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Hàm chống XSS: dùng mỗi khi in dữ liệu người dùng ra HTML
-function e($text)
-{
-    return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
-}
-
-// Đổi số giây thành chữ "x phút trước"
-function timeAgo($seconds)
-{
-    if ($seconds < 60)    return 'Vừa xong';
-    if ($seconds < 3600)  return floor($seconds / 60) . ' phút trước';
-    if ($seconds < 86400) return floor($seconds / 3600) . ' giờ trước';
-    return floor($seconds / 86400) . ' ngày trước';
-}
-
-// ============================================================
-// 1. KẾT NỐI DATABASE (nếu dự án đã có file kết nối, thay đoạn này bằng require file đó)
-// ============================================================
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=tufblog;charset=utf8mb4', 'root', '', [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
-} catch (PDOException $ex) {
-    die('Không kết nối được database.');
-}
-
-// ============================================================
-// 2. LẤY NGƯỜI DÙNG ĐANG ĐĂNG NHẬP
-// (nếu login.php lưu session bằng tên khác, chỉ cần sửa đúng dòng này)
-// ============================================================
-$userId = $_SESSION['user_id'] ?? ($_SESSION['user']['id'] ?? 0);
-
-if (!$userId) {
-    header('Location: login.php'); // chưa đăng nhập -> về trang đăng nhập
-    exit;
-}
-
-$stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
-$stmt->execute([$userId]);
-$current = $stmt->fetch();
-
-if (!$current) {
+// Kiểm tra đăng nhập
+if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
 }
 
-// ============================================================
-// 3. XỬ LÝ FORM POST
-// ============================================================
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+include __DIR__ . '/../config/database.php';
 
-    $redirectHash = ''; // sau khi bình luận sẽ quay lại đúng bài viết đó
+$loggedInUserId = (int) $_SESSION['user_id'];
+$defaultAvatar = '/assets/images/default-avatar.jpg';
 
-    // ---------- 3.1 Cập nhật thông tin cá nhân ----------
-    if (isset($_POST['update_profile'])) {
-        $name     = trim($_POST['name'] ?? '');
-        $nickname = trim($_POST['nickname'] ?? '');
-        $bio      = trim($_POST['bio'] ?? '');
-        $errors   = [];
+// Lấy thông tin người đang đăng nhập (dùng cho khung đăng bài)
+$sqlMe = "SELECT id, username, display_name, avatar FROM users WHERE id = $loggedInUserId LIMIT 1";
+$resMe = mysqli_query($conn, $sqlMe);
+$me = mysqli_fetch_assoc($resMe);
 
-        // Kiểm tra dữ liệu nhập
-        if (mb_strlen($name) < 2 || mb_strlen($name) > 50) {
-            $errors[] = 'Họ tên phải từ 2 đến 50 ký tự.';
-        }
-        if (!preg_match('/^[a-zA-Z0-9_.]{3,30}$/', $nickname)) {
-            $errors[] = 'Nickname chỉ gồm chữ không dấu, số, dấu . hoặc _ (3-30 ký tự).';
-        }
-        if (mb_strlen($bio) > 160) {
-            $errors[] = 'Tiểu sử tối đa 160 ký tự.';
-        }
-
-        // Nickname (username) không được trùng người khác
-        $stmt = $pdo->prepare('SELECT id FROM users WHERE username = ? AND id != ?');
-        $stmt->execute([$nickname, $userId]);
-        if ($stmt->fetch()) {
-            $errors[] = 'Nickname này đã có người sử dụng.';
-        }
-
-        // Xử lý ảnh đại diện (nếu người dùng có chọn file)
-        $avatar = $current['avatar']; // mặc định giữ ảnh cũ
-        if (!empty($_FILES['avatar']['name'])) {
-            $file = $_FILES['avatar'];
-            $ext  = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-
-            if ($file['error'] !== 0) {
-                $errors[] = 'Tải ảnh lên thất bại.';
-            } elseif (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
-                $errors[] = 'Ảnh phải có định dạng jpg, png, gif hoặc webp.';
-            } elseif ($file['size'] > 2 * 1024 * 1024) {
-                $errors[] = 'Ảnh không được vượt quá 2MB.';
-            } elseif (getimagesize($file['tmp_name']) === false) {
-                $errors[] = 'File tải lên không phải là ảnh.';
-            } else {
-                // Thư mục lưu ảnh: public/uploads/
-                $uploadDir = __DIR__ . '/../../public/uploads/';
-                if (!is_dir($uploadDir)) {
-                    mkdir($uploadDir, 0755, true);
-                }
-                $newName = 'avatar_' . $userId . '_' . time() . '.' . $ext;
-                move_uploaded_file($file['tmp_name'], $uploadDir . $newName);
-                $avatar = '/uploads/' . $newName; // đường dẫn để trình duyệt hiển thị
-            }
-        }
-
-        // Có lỗi -> báo lỗi, không lỗi -> UPDATE vào database
-        if (count($errors) > 0) {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => implode(' ', $errors)];
-        } else {
-            $stmt = $pdo->prepare('UPDATE users SET display_name = ?, username = ?, bio = ?, avatar = ? WHERE id = ?');
-            $stmt->execute([$name, $nickname, $bio, $avatar, $userId]);
-            $_SESSION['profile_flash'] = ['type' => 'success', 'message' => 'Cập nhật trang cá nhân thành công!'];
-        }
-    }
-
-    // ---------- 3.2 Tạo bài viết mới ----------
-    if (isset($_POST['create_post'])) {
-        $content = trim($_POST['content'] ?? '');
-
-        if ($content === '') {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => 'Nội dung bài viết không được để trống.'];
-        } elseif (mb_strlen($content) > 500) {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => 'Bài viết tối đa 500 ký tự.'];
-        } else {
-            // Bảng posts bắt buộc có title và slug nên tự tạo từ nội dung
-            $oneLine = preg_replace('/\s+/', ' ', $content);
-            $title   = mb_substr($oneLine, 0, 50);
-            $summary = mb_substr($oneLine, 0, 150);
-            $slug    = 'post-' . time() . '-' . rand(100, 999); // slug phải là duy nhất
-
-            $stmt = $pdo->prepare(
-                "INSERT INTO posts (user_id, title, slug, summary, content, status)
-                 VALUES (?, ?, ?, ?, ?, 'published')"
-            );
-            $stmt->execute([$userId, $title, $slug, $summary, $content]);
-            $_SESSION['profile_flash'] = ['type' => 'success', 'message' => 'Đăng bài viết thành công!'];
-        }
-    }
-
-    // ---------- 3.3 Gửi bình luận ----------
-    if (isset($_POST['create_comment'])) {
-        $postId  = (int) ($_POST['post_id'] ?? 0);
-        $content = trim($_POST['content'] ?? '');
-
-        // Kiểm tra bài viết có tồn tại không
-        $stmt = $pdo->prepare("SELECT id FROM posts WHERE id = ? AND status = 'published'");
-        $stmt->execute([$postId]);
-
-        if (!$stmt->fetch()) {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => 'Bài viết không tồn tại.'];
-        } elseif ($content === '') {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => 'Nội dung bình luận không được để trống.'];
-        } elseif (mb_strlen($content) > 300) {
-            $_SESSION['profile_flash'] = ['type' => 'error', 'message' => 'Bình luận tối đa 300 ký tự.'];
-        } else {
-            $stmt = $pdo->prepare('INSERT INTO comments (post_id, user_id, content) VALUES (?, ?, ?)');
-            $stmt->execute([$postId, $userId, $content]);
-            $_SESSION['profile_flash'] = ['type' => 'success', 'message' => 'Đã gửi bình luận!'];
-        }
-        $redirectHash = '#post-' . $postId;
-    }
-
-    // ---------- 3.4 PRG: chuyển hướng về trang giao diện ----------
-    header('Location: profile.php' . $redirectHash);
+if (!$me) {
+    header('Location: login.php');
     exit;
 }
 
-// ============================================================
-// 4. CHUẨN BỊ DỮ LIỆU CHO GIAO DIỆN (khi mở trang bằng GET)
-// ============================================================
+$myName = $me['display_name'] ?: $me['username'];
+$myAvatar = !empty($me['avatar']) ? $me['avatar'] : $defaultAvatar;
 
-$defaultAvatar = 'https://i.pravatar.cc/120?img=11'; // ảnh mặc định khi chưa có avatar
+// Xử lý đăng bài mới, sửa bài, xóa bài ngay trên trang cá nhân
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // 1. Xóa bài viết (chỉ xóa được bài của chính mình)
+    if (isset($_POST['delete_post_id'])) {
+        $deleteId = (int) $_POST['delete_post_id'];
+        mysqli_query($conn, "DELETE FROM likes WHERE post_id = $deleteId");
+        mysqli_query($conn, "DELETE FROM comments WHERE post_id = $deleteId");
+        mysqli_query($conn, "DELETE FROM posts WHERE id = $deleteId AND user_id = $loggedInUserId");
+        header('Location: profile.php');
+        exit;
+    }
 
-// Thông tin người dùng (đổi tên cột database thành tên mà giao diện đang dùng)
-$user = [
-    'name'      => $current['display_name'] ?: $current['username'],
-    'nickname'  => $current['username'],
-    'bio'       => $current['bio'] ?? '',
-    'avatar'    => $current['avatar'] ?: $defaultAvatar,
-    'followers' => 0, // chưa có bảng theo dõi trong database
-    'views'     => 0, // chưa có bảng thống kê
-    'viewers'   => 0,
-];
+    // 2. Đăng bài mới hoặc cập nhật bài viết
+    if (isset($_POST['content'])) {
+        $contentRaw = trim($_POST['content']);
+        $editPostId = isset($_POST['edit_post_id']) ? (int) $_POST['edit_post_id'] : 0;
 
-// Bước 1: lấy tất cả bình luận thuộc các bài viết của người dùng (kèm tên người bình luận)
-$stmt = $pdo->prepare(
-    "SELECT c.post_id, c.content, u.display_name, u.username, u.avatar,
-            TIMESTAMPDIFF(SECOND, c.created_at, NOW()) AS seconds_ago
-     FROM comments c
-     JOIN users u ON u.id = c.user_id
-     WHERE c.post_id IN (SELECT id FROM posts WHERE user_id = ? AND status = 'published')
-     ORDER BY c.created_at ASC"
-);
-$stmt->execute([$userId]);
+        if ($contentRaw !== '' && mb_strlen($contentRaw, 'UTF-8') <= 5000) {
+            $contentSafe = mysqli_real_escape_string($conn, $contentRaw);
+            $uploadedImage = null;
 
-// Gom bình luận theo từng bài: $commentsByPost[id_bài] = [bình luận 1, bình luận 2, ...]
+            // Xử lý ảnh đính kèm nếu có
+            if (!empty($_FILES['fileToUpLoad']['name'])) {
+                $targetDir = 'upload/';
+                if (!is_dir($targetDir)) {
+                    mkdir($targetDir, 0777, true);
+                }
+                $targetFile = $targetDir . time() . '_' . basename($_FILES['fileToUpLoad']['name']);
+                $ext = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+                $isImage = getimagesize($_FILES['fileToUpLoad']['tmp_name']) !== false;
+                $validSize = $_FILES['fileToUpLoad']['size'] <= 5000000;
+                $validExt = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+
+                if ($isImage && $validSize && $validExt && move_uploaded_file($_FILES['fileToUpLoad']['tmp_name'], $targetFile)) {
+                    $uploadedImage = mysqli_real_escape_string($conn, $targetFile);
+                }
+            }
+
+            if ($editPostId > 0) {
+                if ($uploadedImage !== null) {
+                    $sqlUpdate = "UPDATE posts SET content = '$contentSafe', image = '$uploadedImage' WHERE id = $editPostId AND user_id = $loggedInUserId";
+                } else {
+                    $sqlUpdate = "UPDATE posts SET content = '$contentSafe' WHERE id = $editPostId AND user_id = $loggedInUserId";
+                }
+                mysqli_query($conn, $sqlUpdate);
+            } else {
+                $imageSql = $uploadedImage !== null ? "'$uploadedImage'" : 'NULL';
+                $sqlInsert = "INSERT INTO posts (user_id, content, image, status) VALUES ($loggedInUserId, '$contentSafe', $imageSql, 'published')";
+                mysqli_query($conn, $sqlInsert);
+            }
+        }
+
+        header('Location: profile.php');
+        exit;
+    }
+}
+
+// Xác định đang xem trang cá nhân của ai (?u=username hoặc chính mình)
+$targetUsername = trim($_GET['u'] ?? '');
+if ($targetUsername !== '') {
+    $uSafe = mysqli_real_escape_string($conn, $targetUsername);
+    $sqlProfile = "SELECT id, username, display_name, avatar FROM users WHERE username = '$uSafe' LIMIT 1";
+} else {
+    $sqlProfile = "SELECT id, username, display_name, avatar FROM users WHERE id = $loggedInUserId LIMIT 1";
+}
+
+$resProfile = mysqli_query($conn, $sqlProfile);
+$profileUser = mysqli_fetch_assoc($resProfile);
+
+$postsResult = null;
 $commentsByPost = [];
-foreach ($stmt->fetchAll() as $row) {
-    $commentsByPost[$row['post_id']][] = [
-        'author'  => $row['display_name'] ?: $row['username'],
-        'avatar'  => $row['avatar'] ?: $defaultAvatar,
-        'content' => $row['content'],
-        'time'    => timeAgo((int) $row['seconds_ago']),
-    ];
+$totalLikes = 0;
+$totalComments = 0;
+$isOwnProfile = false;
+
+if ($profileUser) {
+    $profileId = (int) $profileUser['id'];
+    $isOwnProfile = ($profileId === $loggedInUserId);
+    $profileName = $profileUser['display_name'] ?: $profileUser['username'];
+    $profileAvatar = !empty($profileUser['avatar']) ? $profileUser['avatar'] : $defaultAvatar;
+
+    // Lấy danh sách bài viết của người dùng này
+    $sqlPosts = "
+        SELECT p.id, p.user_id, p.content, p.image, p.created_at, u.username, u.display_name, u.avatar,
+               (SELECT COUNT(*) FROM likes WHERE post_id = p.id) AS like_count,
+               (SELECT COUNT(*) FROM likes WHERE post_id = p.id AND user_id = $loggedInUserId) AS is_liked,
+               (SELECT COUNT(*) FROM comments WHERE post_id = p.id) AS comment_count
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.user_id = $profileId AND p.status = 'published'
+        ORDER BY p.created_at DESC
+    ";
+    $postsResult = mysqli_query($conn, $sqlPosts);
+
+    // Lấy bình luận cho các bài viết của người dùng này
+    $sqlComments = "
+        SELECT c.post_id, c.content, c.created_at, u.username, u.display_name, u.avatar
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        WHERE c.post_id IN (SELECT id FROM posts WHERE user_id = $profileId AND status = 'published')
+        ORDER BY c.created_at ASC
+    ";
+    $resComments = mysqli_query($conn, $sqlComments);
+    while ($cmt = mysqli_fetch_assoc($resComments)) {
+        $commentsByPost[$cmt['post_id']][] = $cmt;
+    }
+
+    // Thống kê tổng số lượt tim và tổng số lượt bình luận trên các bài viết của người dùng
+    $sqlLikeSum = "
+        SELECT COUNT(*) AS total
+        FROM likes l
+        JOIN posts p ON l.post_id = p.id
+        WHERE p.user_id = $profileId AND p.status = 'published'
+    ";
+    $resLikeSum = mysqli_query($conn, $sqlLikeSum);
+    $totalLikes = (int) mysqli_fetch_assoc($resLikeSum)['total'];
+
+    $sqlCmtSum = "
+        SELECT COUNT(*) AS total
+        FROM comments c
+        JOIN posts p ON c.post_id = p.id
+        WHERE p.user_id = $profileId AND p.status = 'published'
+    ";
+    $resCmtSum = mysqli_query($conn, $sqlCmtSum);
+    $totalComments = (int) mysqli_fetch_assoc($resCmtSum)['total'];
 }
-
-// Bước 2: lấy danh sách bài viết, bài mới nhất ở trên
-$stmt = $pdo->prepare(
-    "SELECT id, content, TIMESTAMPDIFF(SECOND, created_at, NOW()) AS seconds_ago
-     FROM posts
-     WHERE user_id = ? AND status = 'published'
-     ORDER BY created_at DESC"
-);
-$stmt->execute([$userId]);
-
-$posts = [];
-foreach ($stmt->fetchAll() as $row) {
-    $commentList = $commentsByPost[$row['id']] ?? [];
-    $posts[] = [
-        'id'           => $row['id'],
-        'content'      => $row['content'],
-        'likes'        => 0, // chưa có bảng lượt thích
-        'comments'     => count($commentList),
-        'comment_list' => $commentList,
-        'time'         => timeAgo((int) $row['seconds_ago']),
-    ];
-}
-
-$reposts = []; // chưa có bảng đăng lại
-
-// Thông báo (flash): lấy ra rồi xóa để chỉ hiện 1 lần
-$flash = $_SESSION['profile_flash'] ?? null;
-unset($_SESSION['profile_flash']);

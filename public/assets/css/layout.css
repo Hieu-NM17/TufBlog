@@ -1,0 +1,240 @@
+/* layout.css - Thanh công cụ bên trái cố định & Giao diện Sáng / Tối dùng chung */
+
+:root,
+[data-theme="light"] {
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #f2f2f2;
+    --bg-hover: #fafafa;
+    --text-main: #111111;
+    --text-muted: #737373;
+    --border-light: #e5e5e5;
+    --btn-dark-bg: #111111;
+    --btn-dark-text: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-page: #121212;
+    --bg-card: #1a1a1a;
+    --bg-subtle: #262626;
+    --bg-hover: #222222;
+    --text-main: #f3f5f7;
+    --text-muted: #a3a3a3;
+    --border-light: #2e2e2e;
+    --btn-dark-bg: #f3f5f7;
+    --btn-dark-text: #111111;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+}
+
+a {
+    color: var(--text-main);
+}
+
+/* ===== THANH CÔNG CỤ BÊN TRÁI (CỐ ĐỊNH) ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    padding: 15px;
+    background-color: var(--bg-page);
+    z-index: 50;
+}
+
+.sidebar__logo {
+    margin-bottom: 30px;
+    padding: 10px;
+}
+
+.sidebar__logo a {
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sidebar__item {
+    margin-bottom: 8px;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.sidebar__link:hover {
+    background-color: var(--bg-subtle);
+}
+
+.sidebar__link--active {
+    background-color: var(--bg-subtle);
+    font-weight: bold;
+}
+
+/* Đảm bảo ảnh avatar luôn tròn và không bị méo */
+.avatar {
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ===== ĐỒNG BỘ GIAO DIỆN TỐI CHO CÁC TRANG ===== */
+[data-theme="dark"] body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] a,
+[data-theme="dark"] .sidebar__logo a,
+[data-theme="dark"] .sidebar__link,
+[data-theme="dark"] .post__author,
+[data-theme="dark"] .comment-item__author {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .sidebar__link:hover,
+[data-theme="dark"] .sidebar__link--active {
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .post__time,
+[data-theme="dark"] .comment-item__time,
+[data-theme="dark"] .user-result__username,
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .post__action,
+[data-theme="dark"] .post__menu-btn,
+[data-theme="dark"] .header-search__box i,
+[data-theme="dark"] .header-search__clear {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .post__action:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .post__like:hover,
+[data-theme="dark"] .post__action--liked,
+[data-theme="dark"] .post__action--liked:hover {
+    color: #f43f5e;
+}
+
+[data-theme="dark"] .post__like:hover {
+    background-color: rgba(244, 63, 94, 0.15);
+}
+
+[data-theme="dark"] .main-content {
+    border-color: var(--border-light);
+    background-color: var(--bg-page);
+}
+
+[data-theme="dark"] .main-content__header,
+[data-theme="dark"] .header-search__tabs,
+[data-theme="dark"] .post__menu-dropdown {
+    background-color: var(--bg-card);
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .main-content__title,
+[data-theme="dark"] .post__content,
+[data-theme="dark"] .composer__name,
+[data-theme="dark"] .composer__input,
+[data-theme="dark"] .post__menu-item,
+[data-theme="dark"] .comment-item__text,
+[data-theme="dark"] .header-search__input {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .composer__input::placeholder,
+[data-theme="dark"] .comment-form__input::placeholder,
+[data-theme="dark"] .header-search__input::placeholder {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .composer__input,
+[data-theme="dark"] .comment-form__input {
+    background-color: transparent;
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .composer {
+    border-bottom-color: var(--bg-subtle);
+}
+
+[data-theme="dark"] .post,
+[data-theme="dark"] .comments,
+[data-theme="dark"] .comment-form__input {
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .post:hover,
+[data-theme="dark"] .post__menu-item:hover,
+[data-theme="dark"] .post__menu-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+[data-theme="dark"] .header-search__box,
+[data-theme="dark"] .composer__upload,
+[data-theme="dark"] .comment-item__bubble {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-light);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .btn--primary,
+[data-theme="dark"] .comment-form__btn {
+    background-color: var(--btn-dark-bg);
+    color: var(--btn-dark-text);
+}
+
+[data-theme="dark"] .btn--cancel,
+[data-theme="dark"] .header-search__tab {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-light);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .header-search__tab--active {
+    background-color: var(--btn-dark-bg);
+    color: var(--btn-dark-text);
+}
+
+/* ===== RESPONSIVE KHI MÀN HÌNH NHỎ ===== */
+@media (max-width: 900px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar__logo {
+        margin-bottom: 10px;
+    }
+
+    .sidebar__menu {
+        display: flex;
+        gap: 8px;
+    }
+
+    .sidebar__item {
+        margin-bottom: 0;
+    }
+}
