@@ -166,6 +166,10 @@ CREATE TABLE `users` (
   `display_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bio` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `birth_date` date DEFAULT NULL,
+  `hometown` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `gender` enum('male','female','other') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `role` enum('user','admin') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
@@ -177,15 +181,15 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `role`, `created_at`, `updated_at`, `is_verified`, `verify_token`) VALUES
-(1, 'admin', 'ad', 'Admin', 'admin@tufblog.com', '/upload/avatar_1_1797754698.png', 'admin', '2026-11-18 20:24:29', '2026-12-20 15:18:18', 1, NULL),
-(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, 'user', '2026-11-21 16:34:18', '2026-12-15 20:10:07', 1, NULL),
-(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
-(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
-(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
-(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
-(7, 'user_bbcx6_392', 'Pass@392h0u', 'Tester 392', 'test_b6bra392@gmail.com', NULL, 'user', '2026-12-16 17:06:45', '2026-12-16 17:07:26', 1, NULL),
-(8, 'user_cvwsl_818', 'Pass@8183u7', 'Tester 818', 'test_dc855818@gmail.com', NULL, 'user', '2026-12-20 15:26:39', '2026-12-20 15:27:14', 1, NULL);
+INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `bio`, `birth_date`, `hometown`, `gender`, `role`, `created_at`, `updated_at`, `is_verified`, `verify_token`) VALUES
+(1, 'admin', 'ad', 'Admin', 'admin@tufblog.com', '/upload/avatar_1_1797754698.png', NULL, NULL, NULL, NULL, 'admin', '2026-11-18 20:24:29', '2026-12-20 15:18:18', 1, NULL),
+(2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 16:34:18', '2026-12-15 20:10:07', 1, NULL),
+(3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
+(5, 'user_2rczv_571', '123456', 'Tester 571', 'test_hn19l571@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
+(6, 'user_kmlsb_629', '123456', 'Tester 629', 'test_3aqer629@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
+(7, 'user_bbcx6_392', 'Pass@392h0u', 'Tester 392', 'test_b6bra392@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-12-16 17:06:45', '2026-12-16 17:07:26', 1, NULL),
+(8, 'user_cvwsl_818', 'Pass@8183u7', 'Tester 818', 'test_dc855818@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-12-20 15:26:39', '2026-12-20 15:27:14', 1, NULL);
 
 --
 -- Indexes for dumped tables

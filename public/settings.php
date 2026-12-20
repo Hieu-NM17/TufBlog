@@ -12,7 +12,7 @@ $userId = (int) $_SESSION['user_id'];
 $defaultAvatar = '/assets/images/default-avatar.jpg';
 
 // Lấy thông tin người dùng hiện tại từ database
-$sqlUser = "SELECT id, username, display_name, email, password, avatar FROM users WHERE id = $userId LIMIT 1";
+$sqlUser = "SELECT id, username, display_name, email, password, avatar, role, bio, birth_date, hometown, gender FROM users WHERE id = $userId LIMIT 1";
 $resUser = mysqli_query($conn, $sqlUser);
 $user = mysqli_fetch_assoc($resUser);
 
@@ -57,6 +57,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user['email'] = $newEmail;
                 $message = 'Đã cập nhật email thành công!';
                 $messageType = 'success';
+            }
+        }
+    }
+
+    // 1c. Cập nhật thông tin cá nhân (bio, ngày sinh, quê quán, giới tính)
+    if (isset($_POST['update_profile_info'])) {
+        $newBio = trim($_POST['bio'] ?? '');
+        $newBirthDate = trim($_POST['birth_date'] ?? '');
+        $newHometown = trim($_POST['hometown'] ?? '');
+        $newGender = $_POST['gender'] ?? '';
+
+        $errors = [];
+
+        if (mb_strlen($newBio, 'UTF-8') > 500) {
+            $errors[] = 'Bio tối đa 500 ký tự.';
+        }
+
+        if ($newBirthDate !== '') {
+            $dateObj = DateTime::createFromFormat('Y-m-d', $newBirthDate);
+            $isValidDate = $dateObj && $dateObj->format('Y-m-d') === $newBirthDate;
+            if (!$isValidDate) {
+                $errors[] = 'Ngày sinh không hợp lệ.';
+            } elseif ($newBirthDate > date('Y-m-d')) {
+                $errors[] = 'Ngày sinh không thể ở trong tương lai.';
+            }
+        }
+
+        if (mb_strlen($newHometown, 'UTF-8') > 100) {
+            $errors[] = 'Quê quán tối đa 100 ký tự.';
+        }
+
+        if (!in_array($newGender, ['', 'male', 'female', 'other'], true)) {
+            $errors[] = 'Giới tính không hợp lệ.';
+        }
+
+        if (!empty($errors)) {
+            $message = implode(' ', $errors);
+            $messageType = 'error';
+        } else {
+            $bioSql = $newBio !== '' ? "'" . mysqli_real_escape_string($conn, $newBio) . "'" : 'NULL';
+            $birthDateSql = $newBirthDate !== '' ? "'" . mysqli_real_escape_string($conn, $newBirthDate) . "'" : 'NULL';
+            $hometownSql = $newHometown !== '' ? "'" . mysqli_real_escape_string($conn, $newHometown) . "'" : 'NULL';
+            $genderSql = $newGender !== '' ? "'" . mysqli_real_escape_string($conn, $newGender) . "'" : 'NULL';
+
+            $updated = mysqli_query(
+                $conn,
+                "UPDATE users SET bio = $bioSql, birth_date = $birthDateSql, hometown = $hometownSql, gender = $genderSql WHERE id = $userId"
+            );
+
+            if ($updated) {
+                $user['bio'] = $newBio !== '' ? $newBio : null;
+                $user['birth_date'] = $newBirthDate !== '' ? $newBirthDate : null;
+                $user['hometown'] = $newHometown !== '' ? $newHometown : null;
+                $user['gender'] = $newGender !== '' ? $newGender : null;
+                $message = 'Đã cập nhật thông tin cá nhân thành công!';
+                $messageType = 'success';
+            } else {
+                $message = 'Không thể cập nhật thông tin cá nhân.';
+                $messageType = 'error';
             }
         }
     }
@@ -191,6 +250,56 @@ include __DIR__ . '/../app/views/layouts/header.php';
                 </form>
             </section>
 
+            <!-- 1c. Thông tin cá nhân -->
+            <section class="settings-card">
+                <h2 class="settings-card__title">Thông tin cá nhân</h2>
+                <form method="post" action="settings.php" class="settings-form">
+                    <div class="settings-form__group">
+                        <label for="bioInput" class="settings-form__label">Bio</label>
+                        <textarea
+                            id="bioInput"
+                            name="bio"
+                            class="settings-form__input settings-form__input--textarea"
+                            maxlength="500"
+                            rows="3"
+                            placeholder="Giới thiệu đôi nét về bạn..."><?= htmlspecialchars($user['bio'] ?? '') ?></textarea>
+                    </div>
+                    <div class="settings-form__row">
+                        <div class="settings-form__group">
+                            <label for="birthDateInput" class="settings-form__label">Ngày sinh</label>
+                            <input
+                                type="date"
+                                id="birthDateInput"
+                                name="birth_date"
+                                class="settings-form__input"
+                                value="<?= htmlspecialchars($user['birth_date'] ?? '') ?>"
+                                max="<?= date('Y-m-d') ?>">
+                        </div>
+                        <div class="settings-form__group">
+                            <label for="genderInput" class="settings-form__label">Giới tính</label>
+                            <select id="genderInput" name="gender" class="settings-form__input">
+                                <option value="">Chưa chọn</option>
+                                <option value="male" <?= ($user['gender'] ?? '') === 'male' ? 'selected' : '' ?>>Nam</option>
+                                <option value="female" <?= ($user['gender'] ?? '') === 'female' ? 'selected' : '' ?>>Nữ</option>
+                                <option value="other" <?= ($user['gender'] ?? '') === 'other' ? 'selected' : '' ?>>Khác</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-form__group">
+                        <label for="hometownInput" class="settings-form__label">Quê quán</label>
+                        <input
+                            type="text"
+                            id="hometownInput"
+                            name="hometown"
+                            class="settings-form__input"
+                            value="<?= htmlspecialchars($user['hometown'] ?? '') ?>"
+                            maxlength="100"
+                            placeholder="Ví dụ: Hà Nội">
+                    </div>
+                    <button type="submit" name="update_profile_info" class="btn btn--primary">Lưu thông tin</button>
+                </form>
+            </section>
+
             <!-- 2. Đổi ảnh đại diện -->
             <section class="settings-card">
                 <h2 class="settings-card__title">Ảnh đại diện</h2>
@@ -226,7 +335,20 @@ include __DIR__ . '/../app/views/layouts/header.php';
                 </form>
             </section>
 
-            <!-- 4. Đăng xuất -->
+            <?php if (($user['role'] ?? '') === 'admin'): ?>
+                <!-- 4. Quay lại trang quản trị (chỉ admin) -->
+                <section class="settings-card settings-card--logout">
+                    <div>
+                        <h2 class="settings-card__title" style="margin-bottom: 4px;">Trang quản trị</h2>
+                        <p class="settings-form__hint" style="margin: 0;">Quay lại trang bảng dữ liệu để thêm, sửa, xóa.</p>
+                    </div>
+                    <a href="/admin/index.php?page=users" class="settings-admin-btn">
+                        <i class="bi bi-speedometer2"></i> Quay lại trang quản trị
+                    </a>
+                </section>
+            <?php endif; ?>
+
+            <!-- 5. Đăng xuất -->
             <section class="settings-card settings-card--logout">
                 <div>
                     <h2 class="settings-card__title" style="margin-bottom: 4px;">Đăng xuất</h2>

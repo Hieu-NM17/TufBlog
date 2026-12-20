@@ -16,7 +16,7 @@ $loggedInUserId = (int) $_SESSION['user_id'];
 $defaultAvatar = '/assets/images/default-avatar.jpg';
 
 // Lấy thông tin người đang đăng nhập (dùng cho khung đăng bài)
-$sqlMe = "SELECT id, username, display_name, avatar FROM users WHERE id = $loggedInUserId LIMIT 1";
+$sqlMe = "SELECT id, username, display_name, avatar, bio, birth_date, hometown, gender FROM users WHERE id = $loggedInUserId LIMIT 1";
 $resMe = mysqli_query($conn, $sqlMe);
 $me = mysqli_fetch_assoc($resMe);
 
@@ -89,9 +89,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $targetUsername = trim($_GET['u'] ?? '');
 if ($targetUsername !== '') {
     $uSafe = mysqli_real_escape_string($conn, $targetUsername);
-    $sqlProfile = "SELECT id, username, display_name, avatar FROM users WHERE username = '$uSafe' LIMIT 1";
+    $sqlProfile = "SELECT id, username, display_name, avatar, bio, birth_date, hometown, gender FROM users WHERE username = '$uSafe' LIMIT 1";
 } else {
-    $sqlProfile = "SELECT id, username, display_name, avatar FROM users WHERE id = $loggedInUserId LIMIT 1";
+    $sqlProfile = "SELECT id, username, display_name, avatar, bio, birth_date, hometown, gender FROM users WHERE id = $loggedInUserId LIMIT 1";
 }
 
 $resProfile = mysqli_query($conn, $sqlProfile);
