@@ -21,6 +21,36 @@ include __DIR__ . '/../layouts/header.php';
                     <div class="profile-header__info">
                         <h1 class="profile-header__name"><?= htmlspecialchars($profileName) ?></h1>
                         <p class="profile-header__username">@<?= htmlspecialchars($profileUser['username']) ?></p>
+                        <?php if (!empty($profileUser['bio'])): ?>
+                            <p class="profile-header__bio"><?= nl2br(htmlspecialchars($profileUser['bio'])) ?></p>
+                        <?php endif; ?>
+                        <?php
+                        $genderLabels = ['male' => 'Nam', 'female' => 'Nữ', 'other' => 'Khác'];
+                        $profileGenderLabel = $genderLabels[$profileUser['gender'] ?? ''] ?? '';
+                        $profileBirthDate = !empty($profileUser['birth_date'])
+                            ? date('d/m/Y', strtotime($profileUser['birth_date']))
+                            : '';
+                        $profileHometown = trim($profileUser['hometown'] ?? '');
+                        ?>
+                        <?php if ($profileGenderLabel !== '' || $profileBirthDate !== '' || $profileHometown !== ''): ?>
+                            <div class="profile-header__meta">
+                                <?php if ($profileGenderLabel !== ''): ?>
+                                    <span class="profile-header__meta-item">
+                                        <i class="bi bi-person"></i> <?= htmlspecialchars($profileGenderLabel) ?>
+                                    </span>
+                                <?php endif; ?>
+                                <?php if ($profileBirthDate !== ''): ?>
+                                    <span class="profile-header__meta-item">
+                                        <i class="bi bi-calendar-event"></i> <?= htmlspecialchars($profileBirthDate) ?>
+                                    </span>
+                                <?php endif; ?>
+                                <?php if ($profileHometown !== ''): ?>
+                                    <span class="profile-header__meta-item">
+                                        <i class="bi bi-geo-alt"></i> <?= htmlspecialchars($profileHometown) ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
                     <img src="<?= htmlspecialchars($profileAvatar) ?>" alt="<?= htmlspecialchars($profileName) ?>" class="profile-header__avatar">
                 </section>
