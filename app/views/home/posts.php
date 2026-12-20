@@ -48,7 +48,7 @@ $commentsByPost = $commentsByPost ?? [];
             <?php $uName = $u['display_name'] ?: $u['username']; ?>
             <?php $uAvatar = !empty($u['avatar']) ? $u['avatar'] : '/assets/images/default-avatar.jpg'; ?>
             <article class="post user-result">
-                <div class="avatar"><img src="<?= htmlspecialchars($uAvatar) ?>" alt="<?= htmlspecialchars($uName) ?>"></div>
+                <div class="avatar"><img src="<?= htmlspecialchars(!empty($u['avatar']) ? $u['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($uName) ?>"></div>
                 <div class="post__body">
                     <div class="post__head">
                         <a class="post__author" href="profile.php?u=<?= urlencode($u['username']) ?>">
@@ -76,7 +76,7 @@ $commentsByPost = $commentsByPost ?? [];
             ?>
             <article class="post" id="post-<?= $postId ?>">
                 <div class="avatar">
-                    <img src="<?= htmlspecialchars($authorAvatar) ?>" alt="<?= htmlspecialchars($author) ?>">
+                    <img src="<?= htmlspecialchars(!empty($row['avatar']) ? $row['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($author) ?>">
                 </div>
                 <div class="post__body">
                     <div class="post__head">
@@ -141,7 +141,7 @@ $commentsByPost = $commentsByPost ?? [];
                                     <?php $cmtAuthor = $cmt['display_name'] ?: $cmt['username']; ?>
                                     <?php $cmtAvatar = !empty($cmt['avatar']) ? $cmt['avatar'] : '/assets/images/default-avatar.jpg'; ?>
                                     <div class="comment-item">
-                                        <div class="avatar comment-item__avatar"><img src="<?= htmlspecialchars($cmtAvatar) ?>" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
+                                        <div class="avatar comment-item__avatar"><img src="<?= htmlspecialchars(!empty($cmt['avatar']) ? $cmt['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
                                         <div class="comment-item__bubble">
                                             <div class="comment-item__head">
                                                 <a class="comment-item__author" href="profile.php?u=<?= urlencode($cmt['username']) ?>">
