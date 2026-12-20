@@ -5,7 +5,7 @@ declare(strict_types=1);
  * TufBlog SQL Diff & Sync Generator
  *
  * Đối chiếu file SQL dump (mặc định: E:\Coding\TufBlog\database\tufblog.sql)
- * với database MySQL live (tufblog / D:\SOFTWARE\laragon\data\mysql-8.4\tufblog)
+ * với database MySQL live (tự phát hiện hoặc tuỳ chỉnh thư mục data Laragon)
  * và tự động sinh câu lệnh SQL cập nhật theo lựa chọn của người dùng.
  *
  * Chế độ sử dụng:
@@ -14,7 +14,7 @@ declare(strict_types=1);
  *      Hoặc:  php -S localhost:8080 -t E:\Coding\TufBlog\database
  *   2. CLI:
  *      php E:\Coding\TufBlog\database\sync_sql.php
- *      php E:\Coding\TufBlog\database\sync_sql.php --file="C:\path\to\other.sql" --out="update.sql"
+ *      php E:\Coding\TufBlog\database\sync_sql.php --file="C:\path\to\other.sql" --laragon-dir="C:\laragon\data\mysql-8.4\tufblog" --out="update.sql"
  *      php E:\Coding\TufBlog\database\sync_sql.php --prefer=live   (không hỏi tương tác: file | live | both)
  */
 
@@ -23,8 +23,30 @@ declare(strict_types=1);
 // ---------------------------------------------------------------------------
 
 $defaultSqlFile = __DIR__ . DIRECTORY_SEPARATOR . 'tufblog.sql';
-$laragonDataDir = 'D:\\SOFTWARE\\laragon\\data\\mysql-8.4\\tufblog';
 $dbConfigFile   = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'database.php';
+
+/**
+ * Tự động phát hiện thư mục dữ liệu database từ biến `datadir` của MySQL đang chạy.
+ */
+function detectLaragonDataDir(mysqli $conn): string
+{
+    try {
+        $dirRes = $conn->query("SHOW VARIABLES LIKE 'datadir'");
+        $dirRow = $dirRes ? $dirRes->fetch_assoc() : null;
+        $dbRes  = $conn->query('SELECT DATABASE()');
+        $dbRow  = $dbRes ? $dbRes->fetch_row() : null;
+
+        $dataDir = isset($dirRow['Value']) ? rtrim((string)$dirRow['Value'], "\\/") : '';
+        $dbName  = isset($dbRow[0]) ? (string)$dbRow[0] : '';
+
+        if ($dataDir !== '' && $dbName !== '') {
+            return str_replace('/', DIRECTORY_SEPARATOR, $dataDir) . DIRECTORY_SEPARATOR . $dbName;
+        }
+        return str_replace('/', DIRECTORY_SEPARATOR, $dataDir);
+    } catch (Throwable) {
+        return '';
+    }
+}
 
 function getDbConnection(string $dbConfigFile): mysqli
 {
@@ -945,16 +967,18 @@ function generateSyncSql(
 // ---------------------------------------------------------------------------
 
 if (PHP_SAPI === 'cli') {
-    $opts      = getopt('', ['file::', 'out::', 'prefer::']);
-    $sqlFile   = isset($opts['file']) && $opts['file'] !== '' ? (string)$opts['file'] : $defaultSqlFile;
-    $outFile   = isset($opts['out']) && $opts['out'] !== '' ? (string)$opts['out'] : '';
-    $preferAll = isset($opts['prefer']) ? strtolower((string)$opts['prefer']) : '';
+    $opts           = getopt('', ['file::', 'laragon-dir::', 'out::', 'prefer::']);
+    $sqlFile        = isset($opts['file']) && $opts['file'] !== '' ? (string)$opts['file'] : $defaultSqlFile;
+    $laragonDirOpt  = isset($opts['laragon-dir']) ? trim((string)$opts['laragon-dir']) : '';
+    $outFile        = isset($opts['out']) && $opts['out'] !== '' ? (string)$opts['out'] : '';
+    $preferAll      = isset($opts['prefer']) ? strtolower((string)$opts['prefer']) : '';
 
     try {
-        $conn       = getDbConnection($dbConfigFile);
-        $fileTables = parseSqlDumpFile($sqlFile);
-        $liveTables = readLiveDatabase($conn);
-        $diff       = compareDatabases($fileTables, $liveTables);
+        $conn           = getDbConnection($dbConfigFile);
+        $laragonDataDir = $laragonDirOpt !== '' ? $laragonDirOpt : detectLaragonDataDir($conn);
+        $fileTables     = parseSqlDumpFile($sqlFile);
+        $liveTables     = readLiveDatabase($conn);
+        $diff           = compareDatabases($fileTables, $liveTables);
     } catch (Throwable $e) {
         fwrite(STDERR, "[LỖI] " . $e->getMessage() . "\n");
         exit(1);
@@ -962,7 +986,11 @@ if (PHP_SAPI === 'cli') {
 
     echo "=== TufBlog SQL Diff & Sync (CLI) ===\n";
     echo "File SQL   : {$sqlFile}\n";
-    echo "MySQL live : tufblog ({$laragonDataDir})\n\n";
+    echo "MySQL live : tufblog ({$laragonDataDir})\n";
+    if ($laragonDataDir !== '' && !is_dir($laragonDataDir)) {
+        echo "[CẢNH BÁO] Đường dẫn thư mục Laragon không tồn tại trên máy này: {$laragonDataDir}\n";
+    }
+    echo "\n";
 
     if (!empty($diff['schema_diffs'])) {
         echo "[CẢNH BÁO SCHEMA]\n";
@@ -1054,15 +1082,24 @@ function previewVal(?string $val, int $max = 120): string
     return h($display);
 }
 
-$sqlFileInput = trim((string)($_POST['sql_file'] ?? $_GET['sql_file'] ?? $defaultSqlFile));
-$errorMsg     = '';
-$diff         = null;
-$fileTables   = [];
-$conn         = null;
-$generatedSql = '';
+$sqlFileInput    = trim((string)($_POST['sql_file'] ?? $_GET['sql_file'] ?? $defaultSqlFile));
+$laragonDirInput = trim((string)($_POST['laragon_dir'] ?? $_GET['laragon_dir'] ?? ''));
+$laragonDataDir  = $laragonDirInput;
+$laragonWarning  = '';
+$errorMsg        = '';
+$diff            = null;
+$fileTables      = [];
+$conn            = null;
+$generatedSql    = '';
 
 try {
-    $conn       = getDbConnection($dbConfigFile);
+    $conn = getDbConnection($dbConfigFile);
+    if ($laragonDataDir === '') {
+        $laragonDataDir = detectLaragonDataDir($conn);
+    }
+    if ($laragonDataDir !== '' && !is_dir($laragonDataDir)) {
+        $laragonWarning = "Không tìm thấy thư mục dữ liệu Laragon tại: {$laragonDataDir} (vẫn đối chiếu bình thường qua kết nối MySQL đang chạy).";
+    }
     $fileTables = parseSqlDumpFile($sqlFileInput);
     $liveTables = readLiveDatabase($conn);
     $diff       = compareDatabases($fileTables, $liveTables);
@@ -1268,11 +1305,18 @@ if ($diff !== null) {
     </div>
 
     <form method="get" class="card">
-        <div class="row-flex">
-            <label for="sql_file" class="muted">Đường dẫn file SQL:</label>
+        <div class="row-flex" style="margin-bottom: 10px;">
+            <label for="sql_file" class="muted" style="min-width: 170px;">Đường dẫn file SQL:</label>
             <input type="text" id="sql_file" name="sql_file" value="<?= h($sqlFileInput) ?>">
+        </div>
+        <div class="row-flex">
+            <label for="laragon_dir" class="muted" style="min-width: 170px;">Thư mục DB Laragon:</label>
+            <input type="text" id="laragon_dir" name="laragon_dir" value="<?= h($laragonDataDir) ?>" placeholder="Tự phát hiện từ MySQL đang chạy (datadir)">
             <button type="submit">Đối chiếu lại</button>
         </div>
+        <?php if ($laragonWarning !== ''): ?>
+            <div class="muted" style="color: #fcd34d; margin-top: 8px;"><?= h($laragonWarning) ?></div>
+        <?php endif; ?>
     </form>
 
     <?php if ($errorMsg !== ''): ?>
@@ -1324,6 +1368,7 @@ if ($diff !== null) {
         <form method="post" id="syncForm">
             <input type="hidden" name="action" value="generate">
             <input type="hidden" name="sql_file" value="<?= h($sqlFileInput) ?>">
+            <input type="hidden" name="laragon_dir" value="<?= h($laragonDataDir) ?>">
 
             <?php if ($totalConflicts > 0): ?>
                 <div class="card row-flex" style="justify-content: space-between;">
