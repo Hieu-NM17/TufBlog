@@ -12,16 +12,49 @@ $roles = [
 ];
 $currentRole = $user['role'] ?? 'user';
 
+$genders = [
+    ''       => '-- Chọn giới tính --',
+    'male'   => 'Nam',
+    'female' => 'Nữ',
+    'other'  => 'Khác',
+];
+$currentGender = $user['gender'] ?? '';
+
+$verified_options = [
+    '0' => 'Chưa xác minh (0)',
+    '1' => 'Đã xác minh (1)',
+];
+$currentVerified = (string)($user['is_verified'] ?? '0');
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $display_name = $_POST['display_name'];
-    $email = $_POST['email'];
-    $avatar = $_POST['avatar'];
-    $role = $_POST['role'];
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $display_name = trim($_POST['display_name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $avatar = trim($_POST['avatar'] ?? '');
+    $bio = trim($_POST['bio'] ?? '');
+    $birth_date = trim($_POST['birth_date'] ?? '');
+    $hometown = trim($_POST['hometown'] ?? '');
+    $gender = $_POST['gender'] ?? '';
+    $role = $_POST['role'] ?? 'user';
+    $is_verified = isset($_POST['is_verified']) && $_POST['is_verified'] === '1' ? '1' : '0';
+    $verify_token = trim($_POST['verify_token'] ?? '');
 
     if (!empty($username) && !empty($password) && !empty($role)) {
-        $sql = "UPDATE `users` SET `username`='$username', `password`='$password', `display_name`='$display_name', `email`='$email', `avatar`='$avatar', `role`='$role' WHERE id = '$id'";
+        $id_sql = mysqli_real_escape_string($conn, (string)$id);
+        $username_sql = mysqli_real_escape_string($conn, $username);
+        $password_sql = mysqli_real_escape_string($conn, $password);
+        $display_name_sql = $display_name !== '' ? "'" . mysqli_real_escape_string($conn, $display_name) . "'" : "NULL";
+        $email_sql = $email !== '' ? "'" . mysqli_real_escape_string($conn, $email) . "'" : "NULL";
+        $avatar_sql = $avatar !== '' ? "'" . mysqli_real_escape_string($conn, $avatar) . "'" : "NULL";
+        $bio_sql = $bio !== '' ? "'" . mysqli_real_escape_string($conn, $bio) . "'" : "NULL";
+        $birth_date_sql = $birth_date !== '' ? "'" . mysqli_real_escape_string($conn, $birth_date) . "'" : "NULL";
+        $hometown_sql = $hometown !== '' ? "'" . mysqli_real_escape_string($conn, $hometown) . "'" : "NULL";
+        $gender_sql = in_array($gender, ['male', 'female', 'other'], true) ? "'$gender'" : "NULL";
+        $role_sql = in_array($role, ['user', 'admin'], true) ? "'$role'" : "'user'";
+        $verify_token_sql = $verify_token !== '' ? "'" . mysqli_real_escape_string($conn, $verify_token) . "'" : "NULL";
+
+        $sql = "UPDATE `users` SET `username`='$username_sql', `password`='$password_sql', `display_name`=$display_name_sql, `email`=$email_sql, `avatar`=$avatar_sql, `bio`=$bio_sql, `birth_date`=$birth_date_sql, `hometown`=$hometown_sql, `gender`=$gender_sql, `role`=$role_sql, `is_verified`='$is_verified', `verify_token`=$verify_token_sql WHERE id = '$id_sql'";
         $result = mysqli_query($conn, $sql);
         if ($result) {
             header('Location: index.php?page=users');
@@ -65,6 +98,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="text" class="form-control" name="avatar" id="userAvatar" value="<?= htmlspecialchars((string)($user['avatar'] ?? '')) ?>">
     </div>
 
+    <div class="form-field">
+        <label for="userBio" class="form-label">Bio</label>
+        <textarea class="form-control" name="bio" id="userBio" rows="3"><?= htmlspecialchars((string)($user['bio'] ?? '')) ?></textarea>
+    </div>
+
+    <div class="form-field">
+        <label for="userBirthDate" class="form-label">Birth Date</label>
+        <input type="date" class="form-control" name="birth_date" id="userBirthDate" value="<?= htmlspecialchars((string)($user['birth_date'] ?? '')) ?>">
+    </div>
+
+    <div class="form-field">
+        <label for="userHometown" class="form-label">Hometown</label>
+        <input type="text" class="form-control" name="hometown" id="userHometown" value="<?= htmlspecialchars((string)($user['hometown'] ?? '')) ?>">
+    </div>
+
+    <div class="form-field w-8">
+        <label for="userGender" class="form-label">Gender</label>
+        <select class="form-control" id="userGender" name="gender">
+            <?php foreach ($genders as $value => $label): ?>
+                <option value="<?= $value ?>" <?= $currentGender === $value ? 'selected' : '' ?>>
+                    <?= $label ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
     <div class="form-field w-8">
         <label for="userRole" class="form-label">Role</label>
         <select class="form-control" id="userRole" name="role">
@@ -74,6 +133,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </option>
             <?php endforeach; ?>
         </select>
+    </div>
+
+    <div class="form-field w-8">
+        <label for="userIsVerified" class="form-label">Is Verified</label>
+        <select class="form-control" id="userIsVerified" name="is_verified">
+            <?php foreach ($verified_options as $value => $label): ?>
+                <option value="<?= $value ?>" <?= $currentVerified === $value ? 'selected' : '' ?>>
+                    <?= $label ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label for="userVerifyToken" class="form-label">Verify Token</label>
+        <input type="text" class="form-control" name="verify_token" id="userVerifyToken" value="<?= htmlspecialchars((string)($user['verify_token'] ?? '')) ?>">
     </div>
 
     <div class="d-flex gap-2">

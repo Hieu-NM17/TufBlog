@@ -2,7 +2,8 @@
 $sql_count = [
     "sql_users" => "SELECT COUNT(*) AS total FROM users",
     "sql_admins" => "SELECT COUNT(*) AS total FROM users WHERE role = 'admin'",
-    "sql_members" => "SELECT COUNT(*) AS total FROM users WHERE role = 'user'"
+    "sql_members" => "SELECT COUNT(*) AS total FROM users WHERE role = 'user'",
+    "sql_verified" => "SELECT COUNT(*) AS total FROM users WHERE is_verified = 1"
 ];
 
 $sql_users = "SELECT * FROM users ORDER BY id DESC";
@@ -31,6 +32,11 @@ foreach ($sql_count as $key => $value) {
             <p>Người dùng thường:</p>
             <?php echo $stats['sql_members'] ?>
         </div>
+
+        <div class="dashboard__count-draft">
+            <p>Đã xác minh:</p>
+            <?php echo $stats['sql_verified'] ?>
+        </div>
     </div>
 
     <div class="dashboard__new-posts">
@@ -50,14 +56,23 @@ foreach ($sql_count as $key => $value) {
                         <th>display_name</th>
                         <th>email</th>
                         <th>avatar</th>
+                        <th>bio</th>
+                        <th class="text-nowrap">birth_date</th>
+                        <th>hometown</th>
+                        <th class="text-nowrap">gender</th>
                         <th class="text-nowrap">role</th>
+                        <th class="text-nowrap">is_verified</th>
+                        <th>verify_token</th>
                         <th>created_at</th>
                         <th>updated_at</th>
                         <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php while ($row = mysqli_fetch_assoc($users_result)) { ?>
+                    <?php
+                    $genderLabels = ['male' => 'Nam', 'female' => 'Nữ', 'other' => 'Khác'];
+                    while ($row = mysqli_fetch_assoc($users_result)) {
+                    ?>
                         <tr>
                             <td class="text-nowrap"><?php echo $row['id']; ?></td>
                             <td><?php echo htmlspecialchars((string)($row['username'] ?? '')); ?></td>
@@ -65,7 +80,13 @@ foreach ($sql_count as $key => $value) {
                             <td><?php echo htmlspecialchars((string)($row['display_name'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['email'] ?? '')); ?></td>
                             <td><?php echo htmlspecialchars((string)($row['avatar'] ?? '')); ?></td>
+                            <td><?php echo htmlspecialchars((string)($row['bio'] ?? '')); ?></td>
+                            <td class="text-nowrap"><?php echo htmlspecialchars((string)($row['birth_date'] ?? '')); ?></td>
+                            <td><?php echo htmlspecialchars((string)($row['hometown'] ?? '')); ?></td>
+                            <td class="text-nowrap"><?php echo htmlspecialchars($genderLabels[$row['gender'] ?? ''] ?? ''); ?></td>
                             <td class="text-nowrap"><?php echo htmlspecialchars((string)($row['role'] ?? '')); ?></td>
+                            <td class="text-nowrap"><?php echo (int)($row['is_verified'] ?? 0) === 1 ? 'Đã xác minh' : 'Chưa xác minh'; ?></td>
+                            <td><?php echo htmlspecialchars((string)($row['verify_token'] ?? '')); ?></td>
                             <td><?php echo $row['created_at']; ?></td>
                             <td><?php echo $row['updated_at'] ?? ''; ?></td>
                             <td>
