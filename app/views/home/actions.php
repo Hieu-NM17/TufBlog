@@ -2,10 +2,11 @@
 $userId = (int) $_SESSION['user_id'];
 
 // Lấy thông tin người đang đăng nhập
-$sqlMe = "SELECT username, display_name FROM users WHERE id = $userId LIMIT 1";
+$sqlMe = "SELECT username, display_name, avatar FROM users WHERE id = $userId LIMIT 1";
 $resultMe = mysqli_query($conn, $sqlMe);
 $me = mysqli_fetch_assoc($resultMe);
 $myName = $me['display_name'] ?: $me['username'];
+$myAvatar = !empty($me['avatar']) ? $me['avatar'] : '/assets/images/default-avatar.jpg';
 
 // Xử lý AJAX cho Thả tim và Bình luận
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ajax'])) {
@@ -51,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ajax'])) {
                 'ok' => true,
                 'author' => $myName,
                 'username' => $me['username'],
-                'avatar' => '/assets/images/default-avatar.jpg',
+                'avatar' => $myAvatar,
                 'time' => date('d/m H:i'),
                 'content' => $cmtRaw,
                 'count' => (int) $rowCount['total']
@@ -126,7 +127,7 @@ $commentsByPost = [];
 if ($searchQuery !== '' && $searchType === 'users') {
     $qSafe = mysqli_real_escape_string($conn, $searchQuery);
     $sqlUsers = "
-        SELECT id, username, display_name
+        SELECT id, username, display_name, avatar
         FROM users
         WHERE username LIKE '%$qSafe%' OR display_name LIKE '%$qSafe%'
         ORDER BY display_name ASC, username ASC
@@ -140,7 +141,7 @@ if ($searchQuery !== '' && $searchType === 'users') {
     }
 
     $sqlPosts = "
-        SELECT p.id, p.user_id, p.content, p.image, p.created_at, u.username, u.display_name,
+        SELECT p.id, p.user_id, p.content, p.image, p.created_at, u.username, u.display_name, u.avatar,
                (SELECT COUNT(*) FROM likes WHERE post_id = p.id) AS like_count,
                (SELECT COUNT(*) FROM likes WHERE post_id = p.id AND user_id = $userId) AS is_liked,
                (SELECT COUNT(*) FROM comments WHERE post_id = p.id) AS comment_count
@@ -152,7 +153,7 @@ if ($searchQuery !== '' && $searchType === 'users') {
     $result = mysqli_query($conn, $sqlPosts);
 
     $sqlComments = "
-        SELECT c.post_id, c.content, c.created_at, u.username, u.display_name
+        SELECT c.post_id, c.content, c.created_at, u.username, u.display_name, u.avatar
         FROM comments c
         JOIN users u ON c.user_id = u.id
         ORDER BY c.created_at ASC
