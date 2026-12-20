@@ -360,20 +360,6 @@ include __DIR__ . '/../app/views/layouts/header.php';
             </section>
         </div>
     </main>
-
-    <script>
-        // Xem trước ảnh đại diện khi chọn file mới
-        const avatarInput = document.getElementById('avatarInput');
-        const avatarPreview = document.getElementById('avatarPreview');
-        if (avatarInput) {
-            avatarInput.addEventListener('change', function () {
-                const file = this.files[0];
-                if (file) {
-                    avatarPreview.src = URL.createObjectURL(file);
-                }
-            });
-        }
-    </script>
 </body>
 
 </html>
