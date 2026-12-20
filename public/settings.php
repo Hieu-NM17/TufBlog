@@ -78,8 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!$validExt || !$isImage) {
                 $message = 'Chỉ chấp nhận file ảnh (jpg, jpeg, png, gif, webp).';
                 $messageType = 'error';
-            } elseif ($file['size'] > 2 * 1024 * 1024) {
-                $message = 'Kích thước ảnh tối đa là 2MB.';
+            } elseif ($file['size'] > 10 * 1024 * 1024) {
+                $message = 'Kích thước ảnh tối đa là 10MB.';
                 $messageType = 'error';
             } else {
                 $uploadDir = 'upload/';
@@ -199,7 +199,7 @@ include __DIR__ . '/../app/views/layouts/header.php';
                         <img src="<?= htmlspecialchars($currentAvatar) ?>" alt="Ảnh đại diện" id="avatarPreview" class="settings-avatar-preview">
                         <div class="settings-avatar-controls">
                             <input type="file" name="avatar" id="avatarInput" accept="image/*" class="settings-file-input" required>
-                            <p class="settings-form__hint">Hỗ trợ JPG, PNG, GIF, WEBP (tối đa 2MB).</p>
+                            <p class="settings-form__hint">Hỗ trợ JPG, PNG, GIF, WEBP (tối đa 10MB).</p>
                         </div>
                     </div>
                     <button type="submit" name="update_avatar" class="btn btn--primary">Cập nhật ảnh</button>
