@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 20, 2026 at 09:09 AM
+-- Generation Time: Dec 20, 2026 at 10:50 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.36
 
@@ -166,7 +166,7 @@ CREATE TABLE `users` (
   `display_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `bio` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bio` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `birth_date` date DEFAULT NULL,
   `hometown` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `gender` enum('male','female','other') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -182,7 +182,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `display_name`, `email`, `avatar`, `bio`, `birth_date`, `hometown`, `gender`, `role`, `created_at`, `updated_at`, `is_verified`, `verify_token`) VALUES
-(1, 'admin', 'ad', 'Admin', 'admin@tufblog.com', '/upload/avatar_1_1797754698.png', NULL, NULL, NULL, NULL, 'admin', '2026-11-18 20:24:29', '2026-12-20 15:18:18', 1, NULL),
+(1, 'admin', 'ad', 'Admin', 'admin@tufblog.com', '/upload/avatar_1_1797754698.png', NULL, NULL, NULL, NULL, 'admin', '2026-11-18 20:24:29', '2026-12-20 18:13:09', 1, NULL),
 (2, 'Trung', '123', 'XEKNX', 'trung@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 16:34:18', '2026-12-15 20:10:07', 1, NULL),
 (3, 'Khoa', '123', 'khoadeptrai', 'khoa@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:10:36', '2026-12-15 20:10:07', 1, NULL),
 (4, 'Hieu', '123', 'hieudubai', 'hieu@gmail.com', NULL, NULL, NULL, NULL, NULL, 'user', '2026-11-21 17:23:50', '2026-12-15 20:10:07', 1, NULL),
