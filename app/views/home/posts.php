@@ -1,6 +1,7 @@
 <?php
 $userId = $userId ?? 0;
 $myName = $myName ?? '';
+$myAvatar = $myAvatar ?? '/assets/images/default-avatar.jpg';
 $searchQuery = $searchQuery ?? '';
 $searchType = $searchType ?? 'posts';
 $searchResultsUsers = $searchResultsUsers ?? null;
@@ -10,7 +11,7 @@ $commentsByPost = $commentsByPost ?? [];
 <!-- Ô đăng / sửa bài viết -->
 <section class="composer">
     <div class="avatar">
-        <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($myName) ?>">
+        <img src="<?= htmlspecialchars($myAvatar) ?>" alt="<?= htmlspecialchars($myName) ?>">
     </div>
     <form method="post" class="composer__form" id="composerForm" enctype="multipart/form-data">
         <input type="hidden" name="edit_post_id" id="editPostId" value="">
@@ -46,7 +47,7 @@ $commentsByPost = $commentsByPost ?? [];
         <?php while ($u = mysqli_fetch_assoc($searchResultsUsers)): ?>
             <?php $uName = $u['display_name'] ?: $u['username']; ?>
             <article class="post user-result">
-                <div class="avatar"><img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($uName) ?>"></div>
+                <div class="avatar"><img src="<?= htmlspecialchars(!empty($u['avatar']) ? $u['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($uName) ?>"></div>
                 <div class="post__body">
                     <div class="post__head">
                         <a class="post__author" href="profile.php?u=<?= urlencode($u['username']) ?>">
@@ -73,7 +74,7 @@ $commentsByPost = $commentsByPost ?? [];
             ?>
             <article class="post" id="post-<?= $postId ?>">
                 <div class="avatar">
-                    <img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($author) ?>">
+                    <img src="<?= htmlspecialchars(!empty($row['avatar']) ? $row['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($author) ?>">
                 </div>
                 <div class="post__body">
                     <div class="post__head">
@@ -137,7 +138,7 @@ $commentsByPost = $commentsByPost ?? [];
                                 <?php foreach ($postComments as $cmt): ?>
                                     <?php $cmtAuthor = $cmt['display_name'] ?: $cmt['username']; ?>
                                     <div class="comment-item">
-                                        <div class="avatar comment-item__avatar"><img src="/assets/images/default-avatar.jpg" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
+                                        <div class="avatar comment-item__avatar"><img src="<?= htmlspecialchars(!empty($cmt['avatar']) ? $cmt['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
                                         <div class="comment-item__bubble">
                                             <div class="comment-item__head">
                                                 <a class="comment-item__author" href="profile.php?u=<?= urlencode($cmt['username']) ?>">
