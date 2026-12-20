@@ -73,6 +73,30 @@
     border-color: var(--text-main);
 }
 
+.settings-form__input--textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+select.settings-form__input {
+    cursor: pointer;
+}
+
+.settings-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .settings-form__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
 .settings-form__hint {
     margin: 6px 0 0;
     font-size: 13px;
@@ -127,4 +151,25 @@
 .settings-logout-btn:hover {
     background-color: #b91c1c;
     color: #ffffff;
+}
+
+/* Nút quay lại trang quản trị (chỉ admin) */
+.settings-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: var(--text-main);
+    color: var(--bg-card);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+}
+
+.settings-admin-btn:hover {
+    color: var(--bg-card);
+    opacity: 0.85;
 }
