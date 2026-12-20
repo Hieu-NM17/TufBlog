@@ -1,3 +1,4 @@
+```
 (() => {
     const randStr = (len) => Math.random().toString(36).substring(2, 2 + len);
     const id = Math.floor(100 + Math.random() * 900);
@@ -23,3 +24,4 @@
     // In ra console để bạn copy mật khẩu test luôn bên trang login.php
     console.table(data);
 })();
+```

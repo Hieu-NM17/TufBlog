@@ -1,0 +1,127 @@
+/* profile.css - Giao diện trang cá nhân (kết hợp với layout.css và home.css) */
+
+.profile-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    padding-left: 240px;
+    padding-right: 20px;
+}
+
+.profile-main {
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Phần đầu thông tin cá nhân */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.profile-header__name {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.profile-header__username {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.profile-header__avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+}
+
+.profile-posts-heading {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-light);
+}
+
+/* Cột thông tin chi tiết bên phải */
+.profile__aside {
+    position: sticky;
+    top: 20px;
+    width: 260px;
+    flex-shrink: 0;
+    margin-top: 20px;
+}
+
+.profile__statistic {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.profile__statistic-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.profile__statistic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--text-main);
+    border-top: 1px solid var(--border-light);
+}
+
+.profile__statistic-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.profile__statistic-item span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.profile__statistic-item strong {
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+@media (max-width: 1100px) {
+    .profile-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile__aside {
+        position: static;
+        width: 100%;
+        max-width: 700px;
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .profile-layout {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}

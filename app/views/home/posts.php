@@ -46,6 +46,7 @@ $commentsByPost = $commentsByPost ?? [];
     <?php if ($searchResultsUsers && mysqli_num_rows($searchResultsUsers) > 0): ?>
         <?php while ($u = mysqli_fetch_assoc($searchResultsUsers)): ?>
             <?php $uName = $u['display_name'] ?: $u['username']; ?>
+            <?php $uAvatar = !empty($u['avatar']) ? $u['avatar'] : '/assets/images/default-avatar.jpg'; ?>
             <article class="post user-result">
                 <div class="avatar"><img src="<?= htmlspecialchars(!empty($u['avatar']) ? $u['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($uName) ?>"></div>
                 <div class="post__body">
@@ -69,6 +70,7 @@ $commentsByPost = $commentsByPost ?? [];
             <?php
             $postId = $row['id'];
             $author = $row['display_name'] ?: $row['username'];
+            $authorAvatar = !empty($row['avatar']) ? $row['avatar'] : '/assets/images/default-avatar.jpg';
             $postComments = $commentsByPost[$postId] ?? [];
             $isOwner = ((int) $row['user_id'] === $userId);
             ?>
@@ -137,6 +139,7 @@ $commentsByPost = $commentsByPost ?? [];
                             <div class="comments__list">
                                 <?php foreach ($postComments as $cmt): ?>
                                     <?php $cmtAuthor = $cmt['display_name'] ?: $cmt['username']; ?>
+                                    <?php $cmtAvatar = !empty($cmt['avatar']) ? $cmt['avatar'] : '/assets/images/default-avatar.jpg'; ?>
                                     <div class="comment-item">
                                         <div class="avatar comment-item__avatar"><img src="<?= htmlspecialchars(!empty($cmt['avatar']) ? $cmt['avatar'] : '/assets/images/default-avatar.jpg') ?>" alt="<?= htmlspecialchars($cmtAuthor) ?>"></div>
                                         <div class="comment-item__bubble">

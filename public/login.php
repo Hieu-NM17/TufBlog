@@ -9,22 +9,28 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     $username = trim($_POST['username']);
     $password = $_POST['password'];
 
-    $sql = "SELECT id, username, password, role FROM users WHERE username = '$username' AND password = '$password' LIMIT 1";
+    $sql = "SELECT id, username, password, role, is_verified FROM users WHERE username = '$username' AND password = '$password' LIMIT 1";
     $result = mysqli_query($conn, $sql);
+
 
     if ($result && mysqli_num_rows($result) > 0) {
         $user = mysqli_fetch_assoc($result);
         session_regenerate_id(true);
-        $_SESSION['username'] = $user['username'];
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['role'] = $user['role'];
 
-        if ($_SESSION['role'] === 'admin') {
-            header('Location: admin/index.php');
+        if ((int)$user['is_verified'] !== 1) {
+            $errors['not_verified'] = 'Tài khoản chưa được xác nhận email. Vui lòng kiểm tra hộp thư!';
         } else {
-            header('Location: index.php');
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['role'] = $user['role'];
+
+            if ($_SESSION['role'] === 'admin') {
+                header('Location: admin/index.php');
+            } else {
+                header('Location: index.php');
+            }
+            exit;
         }
-        exit();
     } else {
         $errors['wrong_info'] = 'Thông tin đăng nhập không đúng !';
     }

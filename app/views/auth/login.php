@@ -13,7 +13,9 @@ require_once __DIR__ . '/../layouts/header.php';
 
         <?php
         if (!empty($errors)) {
-            echo '<p class="auth__error">' . htmlspecialchars($errors['wrong_info']) . '</p>';
+            foreach ($errors as $error) {
+                echo '<p class="auth__error">' . htmlspecialchars($error) . '</p>';
+            }
         }
 
         if (!empty($success)) {
