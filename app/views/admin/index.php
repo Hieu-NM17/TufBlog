@@ -1,5 +1,11 @@
 <?php
+$page = $_GET['page'] ?? 'dashboard';
 $styles = ['base.css', 'admin.css'];
+
+if ($page === 'settings') {
+    require_once __DIR__ . '/../../handlers/settings_handler.php';
+    $styles[] = 'settings.css';
+}
 
 require_once __DIR__ . '/../layouts/header.php';
 require_once __DIR__ . '/../layouts/admin/bar.php';
@@ -43,6 +49,9 @@ if (isset($_GET['page'])) {
             break;
         case 'user-delete':
             require_once __DIR__ . '/user_delete.php';
+            break;
+        case 'settings':
+            require_once __DIR__ . '/settings.php';
             break;
         case 'dashboard':
             require_once __DIR__ . '/dashboard.php';

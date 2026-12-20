@@ -33,8 +33,8 @@
 
 /* Thẻ cài đặt */
 .settings-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-light);
+    background-color: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-light, #e5e5e5);
     border-radius: 14px;
     padding: 18px 20px;
 }
@@ -43,7 +43,7 @@
     margin: 0 0 14px;
     font-size: 16px;
     font-weight: 700;
-    color: var(--text-main);
+    color: var(--text-main, #111111);
 }
 
 .settings-form__group {
@@ -55,28 +55,45 @@
     margin-bottom: 6px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-main);
+    color: var(--text-main, #111111);
 }
 
 .settings-form__input {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border-light, #e5e5e5);
     border-radius: 10px;
-    background-color: var(--bg-page);
-    color: var(--text-main);
+    background-color: var(--bg-page, #ffffff);
+    color: var(--text-main, #111111);
     font-size: 14px;
     outline: none;
 }
 
 .settings-form__input:focus {
-    border-color: var(--text-main);
+    border-color: var(--text-main, #111111);
 }
 
 .settings-form__hint {
     margin: 6px 0 0;
     font-size: 13px;
-    color: var(--text-muted);
+    color: var(--text-muted, #737373);
+}
+
+.settings-container .btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-container .btn--primary {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.settings-container .btn--primary:hover {
+    background-color: #333333;
 }
 
 /* Ảnh đại diện */
@@ -92,13 +109,13 @@
     height: 68px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border-light, #e5e5e5);
     flex-shrink: 0;
 }
 
 .settings-file-input {
     font-size: 14px;
-    color: var(--text-main);
+    color: var(--text-main, #111111);
 }
 
 /* Nút Đăng xuất */
