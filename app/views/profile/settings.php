@@ -81,7 +81,7 @@ include __DIR__ . '/../layouts/header.php';
                                 name="birth_date"
                                 class="settings-form__input"
                                 value="<?= htmlspecialchars($user['birth_date'] ?? '') ?>"
-                                max="<?= date('Y-m-d') ?>">
+                                >
                         </div>
                         <div class="settings-form__group">
                             <label for="genderInput" class="settings-form__label">Giới tính</label>
