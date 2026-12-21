@@ -17,7 +17,7 @@ $userId = (int) $_SESSION['user_id'];
 $defaultAvatar = '/assets/images/default-avatar.jpg';
 
 // Lấy thông tin người dùng hiện tại từ database
-$sqlUser = "SELECT id, username, display_name, email, password, avatar FROM users WHERE id = $userId LIMIT 1";
+$sqlUser = "SELECT id, username, display_name, email, password, avatar, role, bio, birth_date, hometown, gender FROM users WHERE id = $userId LIMIT 1";
 $resUser = mysqli_query($conn, $sqlUser);
 $user = mysqli_fetch_assoc($resUser);
 
@@ -66,6 +66,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // 1c. Cập nhật thông tin cá nhân (bio, ngày sinh, quê quán, giới tính)
+    if (isset($_POST['update_profile_info'])) {
+        $newBio = trim($_POST['bio'] ?? '');
+        $newBirthDate = trim($_POST['birth_date'] ?? '');
+        $newHometown = trim($_POST['hometown'] ?? '');
+        $newGender = $_POST['gender'] ?? '';
+
+        $errors = [];
+
+        if (mb_strlen($newBio, 'UTF-8') > 500) {
+            $errors[] = 'Bio tối đa 500 ký tự.';
+        }
+
+        if ($newBirthDate !== '') {
+            $dateObj = DateTime::createFromFormat('Y-m-d', $newBirthDate);
+            $isValidDate = $dateObj && $dateObj->format('Y-m-d') === $newBirthDate;
+            if (!$isValidDate) {
+                $errors[] = 'Ngày sinh không hợp lệ.';
+            } elseif ($newBirthDate > date('Y-m-d')) {
+                $errors[] = 'Ngày sinh không thể ở trong tương lai.';
+            }
+        }
+
+        if (mb_strlen($newHometown, 'UTF-8') > 100) {
+            $errors[] = 'Quê quán tối đa 100 ký tự.';
+        }
+
+        if (!in_array($newGender, ['', 'male', 'female', 'other'], true)) {
+            $errors[] = 'Giới tính không hợp lệ.';
+        }
+
+        if (!empty($errors)) {
+            $message = implode(' ', $errors);
+            $messageType = 'error';
+        } else {
+            $bioSql = $newBio !== '' ? "'" . mysqli_real_escape_string($conn, $newBio) . "'" : 'NULL';
+            $birthDateSql = $newBirthDate !== '' ? "'" . mysqli_real_escape_string($conn, $newBirthDate) . "'" : 'NULL';
+            $hometownSql = $newHometown !== '' ? "'" . mysqli_real_escape_string($conn, $newHometown) . "'" : 'NULL';
+            $genderSql = $newGender !== '' ? "'" . mysqli_real_escape_string($conn, $newGender) . "'" : 'NULL';
+
+            $updated = mysqli_query(
+                $conn,
+                "UPDATE users SET bio = $bioSql, birth_date = $birthDateSql, hometown = $hometownSql, gender = $genderSql WHERE id = $userId"
+            );
+
+            if ($updated) {
+                $user['bio'] = $newBio !== '' ? $newBio : null;
+                $user['birth_date'] = $newBirthDate !== '' ? $newBirthDate : null;
+                $user['hometown'] = $newHometown !== '' ? $newHometown : null;
+                $user['gender'] = $newGender !== '' ? $newGender : null;
+                $message = 'Đã cập nhật thông tin cá nhân thành công!';
+                $messageType = 'success';
+            } else {
+                $message = 'Không thể cập nhật thông tin cá nhân.';
+                $messageType = 'error';
+            }
+        }
+    }
+
     // 2. Đổi ảnh đại diện
     if (isset($_POST['update_avatar'])) {
         if (empty($_FILES['avatar']['name'])) {
@@ -83,8 +142,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!$validExt || !$isImage) {
                 $message = 'Chỉ chấp nhận file ảnh (jpg, jpeg, png, gif, webp).';
                 $messageType = 'error';
-            } elseif ($file['size'] > 2 * 1024 * 1024) {
-                $message = 'Kích thước ảnh tối đa là 2MB.';
+            } elseif ($file['size'] > 10 * 1024 * 1024) {
+                $message = 'Kích thước ảnh tối đa là 10MB.';
                 $messageType = 'error';
             } else {
                 $uploadDir = __DIR__ . '/../../public/upload/';

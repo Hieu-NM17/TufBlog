@@ -214,5 +214,5 @@ th {
 td {
     max-width: 400px;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
