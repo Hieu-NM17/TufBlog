@@ -1,4 +1,5 @@
 <?php
+
 $pageTitle = $profileUser ? ($profileName . ' - TufBlog') : 'Không tìm thấy người dùng - TufBlog';
 $activePage = $isOwnProfile ? 'profile' : '';
 $styles = ['base.css', 'layout.css', 'home.css', 'profile.css'];
