@@ -21,8 +21,12 @@ body {
     width: 15%;
     min-width: 240px;
     flex-shrink: 0;
-    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
     border-right: 0.5px solid #bebebe;
+    background-color: var(--color-primary-2);
 }
 
 .side__heading {
@@ -73,11 +77,15 @@ body {
 }
 
 .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 72px;
     padding: 0 24px;
+    background-color: var(--color-primary-2);
     border-bottom: 0.5px solid #bebebe;
     flex-shrink: 0;
 }
